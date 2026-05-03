@@ -17,7 +17,7 @@ export interface IReview extends Document {
   cons: string[]
   ownershipMonths: number
   verifiedOwner: boolean
-  rcDocumentUrl?: string   // Cloudflare R2 URL of uploaded RC book scan
+  rcDocumentUrl?: string   // ImageKit.io URL of uploaded RC book scan
   helpfulCount: number
   status: 'pending' | 'approved' | 'rejected'
   createdAt: Date

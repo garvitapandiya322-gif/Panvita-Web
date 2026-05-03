@@ -65,7 +65,7 @@ export interface IVehicle extends Document {
   }
 
   images: {
-    thumbnail: string        // Cloudflare R2 URL
+    thumbnail: string        // ImageKit.io URL
     gallery: string[]
     colors: Array<{ name: string; hex: string; imageUrl?: string }>
   }
