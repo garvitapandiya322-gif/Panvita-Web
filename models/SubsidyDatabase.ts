@@ -30,6 +30,8 @@ const SubsidyDatabaseSchema = new Schema<ISubsidyDatabase>(
   { timestamps: true }
 )
 
+SubsidyDatabaseSchema.index({ isActive: 1, state: 1 })
+
 export const SubsidyDatabase =
   (mongoose.models.SubsidyDatabase as mongoose.Model<ISubsidyDatabase>) ||
   mongoose.model<ISubsidyDatabase>('SubsidyDatabase', SubsidyDatabaseSchema)

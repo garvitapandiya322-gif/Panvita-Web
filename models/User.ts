@@ -13,6 +13,7 @@ export interface IUser extends Document {
     newsletter: boolean
   }
   createdAt: Date
+  updatedAt: Date
   lastLoginAt: Date
 }
 
@@ -28,9 +29,8 @@ const UserSchema = new Schema<IUser>({
     subsidyAlerts: { type: Boolean, default: true },
     newsletter: { type: Boolean, default: false },
   },
-  createdAt: { type: Date, default: Date.now },
   lastLoginAt: { type: Date, default: Date.now },
-})
+}, { timestamps: true })
 
 export const User =
   (mongoose.models.User as mongoose.Model<IUser>) ||

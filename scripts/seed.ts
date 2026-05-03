@@ -5,7 +5,7 @@ import { Vehicle } from '../models/Vehicle'
 import { Blog } from '../models/Blog'
 import { SubsidyDatabase } from '../models/SubsidyDatabase'
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/evpedia'
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017'
 
 async function seed() {
   await mongoose.connect(MONGODB_URI, { dbName: 'evpedia' })
