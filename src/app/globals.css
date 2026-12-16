@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f7f7f7;
+  --ink-primary: #222222;
+  --ink-secondary: #6a6a6a;
+  --border-hairline: #ebebeb;
+  --border-strong: #dddddd;
+  --brand-coral: #e03e52;
+  --brand-coral-hover: #c83246;
+  --brand-green: #008a05;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(224, 62, 82, 0.14);
+  color: #222222;
+}
+
+/* Carousel scroll-snap track */
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Scroll-reveal entrance (compositor-only, defaults to visible under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-item[data-revealed="false"] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal-item {
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-item[data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Native Modal Dialog Scroll Containment & Backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

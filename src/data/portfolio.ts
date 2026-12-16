@@ -1,0 +1,505 @@
+import type { CarouselSlide } from "@/components/ui/ProductCarousel";
+
+export type ProductStage =
+  | "Ready to Sell"
+  | "Live Product"
+  | "Shipped Platform"
+  | "Live SaaS"
+  | "Shipped AI Tool"
+  | "Ready for Pilot"
+  | "Pilot Seeking"
+  | "In Pipeline"
+  | "Concept Stage";
+
+export type ProductCategory =
+  | "Education"
+  | "Community & Civic"
+  | "Commerce & Mobility"
+  | "AI & Productivity"
+  | "Health & Finance";
+
+export type InquiryTrack = "product" | "service" | "pipeline";
+
+export interface FlagshipProduct {
+  id: "slatepulse-erp" | "samaaj-connect" | "evdekho" | "dineflow" | "docuchat";
+  name: string;
+  tagline: string;
+  stage: ProductStage;
+  category: ProductCategory;
+  summary: string;
+  problemSolved: string;
+  slides: CarouselSlide[];
+  highlights: string[];
+  deliverables: string[];
+  metricsLabel: string;
+  ctaLabel: string;
+}
+
+export interface PipelineProduct {
+  id: string;
+  name: string;
+  sector: string;
+  category: ProductCategory;
+  stage: ProductStage;
+  summary: string;
+  coreCapabilities: string[];
+  targetBuyer: string;
+}
+
+export interface DeliveryService {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  deliverables: string[];
+  proofProject: string;
+  timeline: string;
+}
+
+export const heroCarouselSlides: CarouselSlide[] = [
+  {
+    src: "/images/hero-classroom.jpg",
+    alt: "Teacher guiding students in a sunlit Indian K-12 classroom",
+    label: "Built for Real Schools & Businesses",
+    caption: "Practical software crafted for Indian classrooms, teams, and growing towns.",
+    badge: "Panvita Labs Studio",
+  },
+  {
+    src: "/images/slatepulse-dashboard.jpg",
+    alt: "SlatePulse School ERP dashboard showing attendance and substitute teacher cover",
+    label: "SlatePulse School ERP · Ready to Deploy",
+    caption: "Attendance, 60-second substitute cover, fees, and parent updates in one system.",
+    badge: "Flagship K–12 ERP",
+  },
+  {
+    src: "/images/slatepulse-parent.jpg",
+    alt: "Parent viewing school fee receipt and report card on smartphone without installing an app",
+    label: "Zero-Login Parent WhatsApp Experience",
+    caption: "Parents pay fees via UPI and check report cards with a single WhatsApp tap.",
+    badge: "No App Download",
+  },
+  {
+    src: "/images/evdekho-compare.jpg",
+    alt: "EVdekho electric vehicle comparison and range analysis interface on laptop",
+    label: "EVdekho · Vehicle Discovery & Comparison",
+    caption: "Side-by-side electric vehicle comparisons, real-world range tests & savings.",
+    badge: "Shipped Platform",
+  },
+  {
+    src: "/images/dineflow-qr.jpg",
+    alt: "Cafe table with QR stand and smartphone showing live restaurant menu",
+    label: "DineFlow · Instant QR Digital Menus",
+    caption: "Scan-to-view restaurant menus with live price and availability updates.",
+    badge: "Hospitality SaaS",
+  },
+];
+
+export const flagshipProducts: FlagshipProduct[] = [
+  {
+    id: "slatepulse-erp",
+    name: "SlatePulse School ERP",
+    tagline: "Complete K–12 School Management, Fees & Parent WhatsApp Platform",
+    stage: "Ready to Sell",
+    category: "Education",
+    summary:
+      "An all-in-one operating system for Primary, Upper Primary, and Senior Secondary schools. Eliminates paper registers, stops fee leakage, exports directly to Tally, and connects parents over WhatsApp—without forcing them to download any app.",
+    problemSolved:
+      "Replaces messy WhatsApp groups, manual attendance registers, untracked fee waivers, and clunky software that parents and teachers refuse to use.",
+    slides: [
+      {
+        src: "/images/slatepulse-dashboard.jpg",
+        alt: "SlatePulse Principal and Teacher dashboard showing daily attendance and substitute teacher schedule",
+        label: "1. Daily Attendance & 60-Second Substitute Cover",
+        caption: "Principals spot class coverage gaps and assign fair substitutes in one tap.",
+        badge: "Principal & Teacher View",
+      },
+      {
+        src: "/images/slatepulse-parent.jpg",
+        alt: "Parent holding smartphone with verified fee receipt and student progress link",
+        label: "2. One-Tap Parent WhatsApp Links",
+        caption: "Parents pay fees via UPI, view attendance alerts, and download report cards—no app login.",
+        badge: "Parent Experience",
+      },
+      {
+        src: "/images/slatepulse-finance.jpg",
+        alt: "School accountant laptop showing matched fee receipts and Tally export",
+        label: "3. Fee Collection, Bank Matching & Tally Export",
+        caption: "Match bank statements automatically, lock unauthorized discounts, and export for your CA.",
+        badge: "Accounts & Tally",
+      },
+    ],
+    highlights: [
+      "Separate, secure portals for 7 school roles (Director, Principal, Accountant, Clerk, Teacher, Attendant & Admin)",
+      "Works offline during weak school Wi-Fi and syncs attendance & bus handovers automatically",
+      "One-click Tally-ready voucher export so your Chartered Accountant keeps their existing workflow",
+      "Supports CBSE, ICSE & State Board exam lists plus QR-verified Transfer Certificates",
+    ],
+    deliverables: [
+      "15-Second Voice & Photo Lesson Logs",
+      "60-Second Auto-Substitute Assignment",
+      "UPI Fee Receipts & Bank Statement Matching",
+      "Zero-Login WhatsApp Parent Links",
+    ],
+    metricsLabel: "14 Core Modules · 1-Day Setup",
+    ctaLabel: "Book a 10-Min School Demo",
+  },
+  {
+    id: "samaaj-connect",
+    name: "Samaaj Connect",
+    tagline: "Digital Family Trees, Verified Member Directory & Local Business Hub",
+    stage: "Live Product",
+    category: "Community & Civic",
+    summary:
+      "Brings multi-generational families and regional communities onto one trusted web and Android platform—featuring interactive family trees, verified member registries, matrimony profiles, blood-donor directories, and local business listings.",
+    problemSolved:
+      "Replaces outdated printed community directories, scattered spreadsheet lists, and unverified group forwards with a private, searchable family network.",
+    slides: [
+      {
+        src: "/images/samaaj-app.jpg",
+        alt: "Smartphone displaying Samaaj Connect multi-generation family tree and verified member directory",
+        label: "1. Interactive Family Tree & Member Directory",
+        caption: "Explore 8+ generations of family lineage and verified community members on mobile.",
+        badge: "Android & Web App",
+      },
+      {
+        src: "/images/samaaj-community.jpg",
+        alt: "Multi-generational Indian family gathered in a warm sunlit courtyard",
+        label: "2. Built for Multi-Generational Community Trust",
+        caption: "Includes verified matrimony matching, blood-donor alerts, and local business listings.",
+        badge: "Live Community Network",
+      },
+    ],
+    highlights: [
+      "Interactive multi-generation family tree explorer with privacy controls",
+      "Admin moderation dashboard to verify new member families and business listings",
+      "Built-in matrimony directory, emergency blood-donor search, and community announcements",
+      "Available as a fast mobile web app and downloadable Android app",
+    ],
+    deliverables: [
+      "Interactive Family Lineage Explorer",
+      "Verified Local Business Directory",
+      "Matrimony & Blood-Donor Network",
+      "Android App & Admin Control Panel",
+    ],
+    metricsLabel: "Android + Web · Live Network",
+    ctaLabel: "Enquire About Community App",
+  },
+  {
+    id: "evdekho",
+    name: "EVdekho",
+    tagline: "Electric Vehicle Discovery, Real-World Range Tests & Comparison Portal",
+    stage: "Shipped Platform",
+    category: "Commerce & Mobility",
+    summary:
+      "Helps Indian buyers choose the right electric car or scooter with transparent side-by-side comparisons, real-world range test results, fuel-savings calculators, and city-by-city on-road guides.",
+    problemSolved:
+      "Cuts through confusing manufacturer range claims by giving everyday buyers honest comparisons, charging time estimates, and running-cost breakdowns.",
+    slides: [
+      {
+        src: "/images/evdekho-compare.jpg",
+        alt: "EVdekho side-by-side electric vehicle comparison interface on a laptop",
+        label: "1. Side-by-Side Vehicle Comparison",
+        caption: "Compare real-world range, battery efficiency, charging speed, and prices clearly.",
+        badge: "Comparison Engine",
+      },
+      {
+        src: "/images/evdekho-range.jpg",
+        alt: "Tablet displaying electric vehicle battery range and fuel savings beside an EV",
+        label: "2. Real-World Range & Savings Calculator",
+        caption: "Interactive tools to estimate monthly fuel savings and city charging coverage.",
+        badge: "Interactive Tools",
+      },
+    ],
+    highlights: [
+      "Dedicated city pages and local EV showroom & charging insights",
+      "Interactive range-test benchmarks and petrol-vs-EV savings calculators",
+      "Clean side-by-side spec comparator designed for quick mobile & desktop browsing",
+      "Search-engine-ready structure built to capture organic buyer traffic",
+    ],
+    deliverables: [
+      "Side-by-Side EV Comparator",
+      "Range Test & Savings Calculators",
+      "City-Wise EV Buying Guides",
+      "Editorial Reviews & CMS Portal",
+    ],
+    metricsLabel: "Search-Ready · Interactive Tools",
+    ctaLabel: "Build a Marketplace Like This",
+  },
+  {
+    id: "dineflow",
+    name: "DineFlow Menu OS",
+    tagline: "Scan-to-View QR Digital Menus & Instant Kitchen Availability Control",
+    stage: "Live SaaS",
+    category: "Commerce & Mobility",
+    summary:
+      "Lets restaurants and cafes replace static paper or PDF menus with a fast mobile menu guests open by scanning a table QR code—while owners update prices, specials, and sold-out dishes from any phone or tablet.",
+    problemSolved:
+      "Stops guests from squinting at zoomed-out PDFs and saves restaurants from reprinting menus every time a price or seasonal dish changes.",
+    slides: [
+      {
+        src: "/images/dineflow-qr.jpg",
+        alt: "Cafe table with wooden QR stand and smartphone displaying DineFlow digital menu",
+        label: "1. Instant QR Table Menu Experience",
+        caption: "Diners scan the table stand to browse crisp dish photos, categories, and prices.",
+        badge: "Guest Mobile View",
+      },
+      {
+        src: "/images/dineflow-kitchen.jpg",
+        alt: "Tablet on restaurant counter showing instant Available and Sold Out dish toggles",
+        label: "2. One-Tap Dish & Price Management",
+        caption: "Mark items sold out or publish chef specials live across every table in seconds.",
+        badge: "Manager Tablet",
+      },
+    ],
+    highlights: [
+      "Zero app download for diners—opens instantly in any mobile browser via table QR",
+      "Real-time dish availability toggles so waiters never apologize for sold-out items",
+      "Clean category jump navigation with rich food photography and dietary tags",
+      "Simple manager console to add dishes, seasonal combos, or price updates anytime",
+    ],
+    deliverables: [
+      "QR-Ready Mobile Diner Menu",
+      "Live Price & Sold-Out Controls",
+      "Category & Chef Special Manager",
+      "Multi-Table & Branch Support",
+    ],
+    metricsLabel: "Live Deployed · Instant Updates",
+    ctaLabel: "Request Hospitality Demo",
+  },
+  {
+    id: "docuchat",
+    name: "DocuChat Studio",
+    tagline: "AI Document Assistant & Print-Ready Executive Report Generator",
+    stage: "Shipped AI Tool",
+    category: "AI & Productivity",
+    summary:
+      "Turns lengthy policies, notes, and dense reports into clear answers and cleanly formatted executive summaries that teams can review on screen or export straight to print and PDF.",
+    problemSolved:
+      "Saves teams hours of manual copy-pasting and reformatting when converting raw AI research or long documents into client-ready briefs.",
+    slides: [
+      {
+        src: "/images/docuchat-workspace.jpg",
+        alt: "Laptop displaying two-pane AI Document Assistant alongside formatted printed report pages",
+        label: "1. Side-by-Side Q&A & Report Builder",
+        caption: "Ask questions on the left while generating clean, structured summaries on the right.",
+        badge: "AI Workspace",
+      },
+    ],
+    highlights: [
+      "Two-pane workspace pairing conversational AI assistance with structured output",
+      "Dedicated print-ready layout view for crisp PDF exports and client handouts",
+      "Clean tables, checklists, and executive formatting out of the box",
+      "Fast, distraction-free reading and editing experience",
+    ],
+    deliverables: [
+      "Interactive AI Document Workspace",
+      "Print & PDF-Ready Report Layout",
+      "Structured Table & Brief Formatting",
+      "Shareable Summary Exports",
+    ],
+    metricsLabel: "Print-Ready · AI Workspace",
+    ctaLabel: "Enquire About AI Solutions",
+  },
+];
+
+export const pipelineProducts: PipelineProduct[] = [
+  {
+    id: "city-os",
+    name: "City OS",
+    sector: "Civic Services & Local Discovery",
+    category: "Community & Civic",
+    stage: "Ready for Pilot",
+    summary:
+      "Lets town residents report street, water, or sanitation issues in plain language and automatically routes complaints to the right ward officer with SMS progress tracking.",
+    coreCapabilities: [
+      "Works smoothly on entry-level budget phones",
+      "Automatic ward routing & 24-hour resolution tracking",
+      "Local town business & utility directory",
+    ],
+    targetBuyer: "Municipal Councils & Smart Town Initiatives",
+  },
+  {
+    id: "clinicpulse",
+    name: "ClinicPulse / Dispensary OS",
+    sector: "Healthcare & Clinic Operations",
+    category: "Health & Finance",
+    stage: "In Pipeline",
+    summary:
+      "Simplifies patient queues, lab referral records, staff duty rosters, and monthly government/budget reports for regional clinics and dispensaries.",
+    coreCapabilities: [
+      "Fast OPD token queue & patient visit history",
+      "One-click monthly Excel & budget compliance reports",
+      "Staff attendance & shift scheduling",
+    ],
+    targetBuyer: "Regional Clinics, Diagnostic Labs & Dispensaries",
+  },
+  {
+    id: "kirana-ledger",
+    name: "KiranaLedger & WhatsApp POS",
+    sector: "Retail & Wholesale Billing",
+    category: "Commerce & Mobility",
+    stage: "In Pipeline",
+    summary:
+      "Voice-assisted daily billing, stock tracking, Tally-ready accounts, and polite WhatsApp UPI payment reminders for neighborhood stores and distributors.",
+    coreCapabilities: [
+      "Quick Hindi/English voice or tap billing",
+      "Automated WhatsApp payment links for pending credit",
+      "Monthly GST & CA-ready Tally accounting exports",
+    ],
+    targetBuyer: "Retailers, Wholesalers & Regional Distributors",
+  },
+  {
+    id: "mandisetu",
+    name: "MandiSetu",
+    sector: "Agri-Trade & Procurement",
+    category: "Commerce & Mobility",
+    stage: "Pilot Seeking",
+    summary:
+      "Replaces paper auction slips with digital lot entries, live mandi price tracking, weighbridge records, and instant WhatsApp payout summaries for farmers and traders.",
+    coreCapabilities: [
+      "Works offline at busy mandi yards & weighbridges",
+      "Instant WhatsApp digital slips for farmers",
+      "Clear commission-agent settlement ledgers",
+    ],
+    targetBuyer: "Agri-Mandis, FPOs & Commodity Buyers",
+  },
+  {
+    id: "fleetpulse",
+    name: "FleetPulse Transit",
+    sector: "School Buses & Local Fleets",
+    category: "Commerce & Mobility",
+    stage: "In Pipeline",
+    summary:
+      "Uses the bus attendant's smartphone (no expensive GPS hardware needed) to scan student boarding, alert parents on WhatsApp, and track fuel & repair expenses.",
+    coreCapabilities: [
+      "Phone-based QR student pickup & drop verification",
+      "Automatic WhatsApp arrival alerts to parents",
+      "Route-wise diesel & maintenance expense tracking",
+    ],
+    targetBuyer: "School Transport Fleets & Regional Bus Operators",
+  },
+  {
+    id: "grampassbook",
+    name: "GramPassbook",
+    sector: "Housing Societies & Trusts",
+    category: "Health & Finance",
+    stage: "Concept Stage",
+    summary:
+      "Gives housing societies and community trusts transparent member passbooks, monthly UPI maintenance links, and dual-approval expense tracking.",
+    coreCapabilities: [
+      "Members check dues & receipts via zero-login link",
+      "Committee approval locks on vendor payouts",
+      "Automatic bank statement matching",
+    ],
+    targetBuyer: "Housing Societies, RWAs & Community Trusts",
+  },
+  {
+    id: "skillbridge-local",
+    name: "SkillBridge Local",
+    sector: "Local Workforce Hiring",
+    category: "Community & Civic",
+    stage: "In Pipeline",
+    summary:
+      "Connects verified technicians, drivers, teachers, and retail staff with nearby businesses using simple voice profiles instead of complicated English resumes.",
+    coreCapabilities: [
+      "5-minute WhatsApp voice profile creation",
+      "District & pin-code proximity matching",
+      "Verified employer listings & direct call connect",
+    ],
+    targetBuyer: "Regional Businesses, Schools & Staffing Teams",
+  },
+];
+
+export const deliveryServices: DeliveryService[] = [
+  {
+    id: "multi-tenant-erp",
+    title: "Custom School, Clinic & Business ERPs",
+    subtitle: "Built Around Your Exact Workflow",
+    description:
+      "We replace messy spreadsheets and disconnected tools with one fast, easy-to-use portal tailored to your staff roles, approvals, and daily operations.",
+    deliverables: [
+      "Separate role dashboards for owners, managers & staff",
+      "1-day migration from your existing Excel/CSV sheets",
+      "Complete activity logs so nothing goes missing",
+    ],
+    proofProject: "Proven in SlatePulse School ERP",
+    timeline: "6–10 weeks to launch",
+  },
+  {
+    id: "applied-ai-voice",
+    title: "Practical AI Assistants & Document Automation",
+    subtitle: "AI That Saves Real Staff Hours",
+    description:
+      "Turn voice notes, whiteboard photos, or long PDFs into structured updates, summaries, and printable reports—with reliable backups even when internet is slow.",
+    deliverables: [
+      "Voice-to-report & photo-to-record workflows",
+      "Automated question papers, summaries & briefs",
+      "Clean, print-ready PDF & document exports",
+    ],
+    proofProject: "Proven in LecturePulse AI & DocuChat Studio",
+    timeline: "3–5 weeks per workflow",
+  },
+  {
+    id: "fintech-tally",
+    title: "Fee Billing, UPI Payments & Tally Integration",
+    subtitle: "Zero Leakage, Happy Accountants",
+    description:
+      "Collect payments smoothly via UPI, automatically match bank statements to customer dues, prevent unauthorized discounts, and export clean vouchers to Tally.",
+    deliverables: [
+      "Instant digital receipts & pending due tracking",
+      "Bulk bank statement Excel/CSV payment matching",
+      "One-click Tally Prime accounting export",
+    ],
+    proofProject: "Proven in SlatePulse Finance Suite",
+    timeline: "4–6 weeks integration",
+  },
+  {
+    id: "offline-mobile",
+    title: "Mobile Apps That Work Anywhere",
+    subtitle: "Reliable Even on Low Network",
+    description:
+      "Fast Android and mobile-web apps built for field teams, teachers, and attendants—capturing attendance, photos, and QR scans offline and syncing automatically.",
+    deliverables: [
+      "Offline-capable daily check-ins & field forms",
+      "Built-in phone camera QR scanning & photo uploads",
+      "Installable mobile web app + Android Play Store build",
+    ],
+    proofProject: "Proven in SlatePulse & Samaaj Connect",
+    timeline: "4–8 weeks to launch",
+  },
+  {
+    id: "whatsapp-portals",
+    title: "WhatsApp Customer Portals (Zero Login)",
+    subtitle: "Customers Act in One Tap",
+    description:
+      "Stop forcing customers or parents to install another app. Send secure one-tap WhatsApp links for invoices, receipts, schedules, and instant updates.",
+    deliverables: [
+      "Personalized, secure one-tap customer links",
+      "Automated WhatsApp reminders & delivery tracking",
+      "Quiet-hour rules so messages never disturb late at night",
+    ],
+    proofProject: "Proven in SlatePulse Parent Portal",
+    timeline: "2–4 weeks setup",
+  },
+  {
+    id: "seo-marketplaces",
+    title: "High-Converting Websites, Menus & Marketplaces",
+    subtitle: "Designed to Attract & Convert Buyers",
+    description:
+      "Fast, mobile-ready product catalogs, comparison portals, and interactive calculators built to rank on Google and turn visitors into genuine enquiries.",
+    deliverables: [
+      "Side-by-side product comparators & calculators",
+      "Live database-driven menus & directories",
+      "Search-engine optimization & rich social previews",
+    ],
+    proofProject: "Proven in EVdekho & DineFlow Menu OS",
+    timeline: "3–5 weeks launch",
+  },
+];
+
+export const allProductNamesForSelect = [
+  ...flagshipProducts.map((p) => `${p.name} (${p.stage})`),
+  ...pipelineProducts.map((p) => `${p.name} (${p.stage})`),
+  ...deliveryServices.map((s) => `Custom Service: ${s.title}`),
+  "Custom Software / New Venture Partnership",
+];
