@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Building2, CheckCircle2, Layers, ShieldCheck, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -100,6 +101,15 @@ export function PipelineGrid({
               Alongside our 5 shipped platforms, 7 specialized products are actively moving from
               design to early customer pilots—open for early access and co-building partners.
             </p>
+            <div className="pt-3">
+              <Link
+                href="/pipeline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E03E52] hover:text-[#C83246] underline underline-offset-4"
+              >
+                <span>Open full pipeline roadmap &amp; pilot specs</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           <div
@@ -233,14 +243,22 @@ export function PipelineGrid({
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => onEnquirePipeline(`${item.name} (${item.stage})`)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#E03E52] hover:text-[#C83246] whitespace-nowrap"
-                    >
-                      <span>Early Access / Co-Build</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <Link
+                        href={`/pipeline#${item.id}`}
+                        className="text-xs font-semibold text-[#222222] hover:text-[#E03E52] underline underline-offset-4 whitespace-nowrap"
+                      >
+                        Full specs
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => onEnquirePipeline(`${item.name} (${item.stage})`)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#E03E52] hover:text-[#C83246] whitespace-nowrap"
+                      >
+                        <span>Join Pilot</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   )}
                 </div>
               </article>

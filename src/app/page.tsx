@@ -22,9 +22,9 @@ export default function HomePage() {
   const [selectedDeepDiveId, setSelectedDeepDiveId] =
     useState<FlagshipProduct["id"]>("slatepulse-erp");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [enquiryTrack, setEnquiryTrack] = useState<InquiryTrack>("product");
+  const [enquiryTrack, setEnquiryTrack] = useState<InquiryTrack>("service");
   const [enquiryInterest, setEnquiryInterest] = useState<string>(
-    allProductNamesForSelect[0]
+    "Custom Software / New Venture Partnership"
   );
   const [modalMessage, setModalMessage] = useState("");
   const [modalSessionKey, setModalSessionKey] = useState(0);
@@ -62,29 +62,10 @@ export default function HomePage() {
         <Hero
           onSelectProduct={(id) => setSelectedDeepDiveId(id)}
           onStartProject={() =>
-            openModalWithContext("product", "SlatePulse School ERP", "")
-          }
-        />
-
-        <PortfolioGrid
-          selectedDeepDiveId={selectedDeepDiveId}
-          onSelectDeepDiveId={(id) => setSelectedDeepDiveId(id)}
-          onEnquireProduct={(productName) =>
             openModalWithContext(
-              "product",
-              productName,
-              `Interested in ${productName} — please share a live walkthrough and deployment details.`
-            )
-          }
-        />
-
-        <PipelineGrid
-          onInspectShipped={(id) => setSelectedDeepDiveId(id)}
-          onEnquirePipeline={(pipelineName) =>
-            openModalWithContext(
-              "pipeline",
-              pipelineName,
-              `Interested in early access or co-building ${pipelineName}.`
+              "service",
+              "Custom Software / New Venture Partnership",
+              ""
             )
           }
         />
@@ -99,9 +80,33 @@ export default function HomePage() {
           }
         />
 
-        <CoreEngine />
+        <PortfolioGrid
+          selectedDeepDiveId={selectedDeepDiveId}
+          onSelectDeepDiveId={(id) => setSelectedDeepDiveId(id)}
+          onEnquireProduct={(productName) => {
+            const isPilotPrefill = productName.startsWith("SlatePulse School ERP — ");
+            const targetProduct = isPilotPrefill ? "SlatePulse School ERP" : productName;
+            const customMsg = isPilotPrefill
+              ? productName.replace("SlatePulse School ERP — ", "")
+              : `Interested in ${productName} — please share a live walkthrough and deployment details.`;
+            openModalWithContext("product", targetProduct, customMsg);
+          }}
+        />
+
+        <PipelineGrid
+          onInspectShipped={(id) => setSelectedDeepDiveId(id)}
+          onEnquirePipeline={(pipelineName) =>
+            openModalWithContext(
+              "pipeline",
+              pipelineName,
+              `Interested in early access or co-building ${pipelineName}.`
+            )
+          }
+        />
 
         <CaseStudiesSection />
+
+        <CoreEngine />
 
         <FoundersNote />
 

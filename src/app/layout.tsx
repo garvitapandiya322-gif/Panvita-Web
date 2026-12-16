@@ -26,18 +26,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://panvitalabs.com"),
   title: {
-    default: "Panvita Labs — Software Built for the Rhythm of Regional India",
-    template: "%s | Panvita Labs",
+    default: "PanVita Labs — Software Built for the Rhythm of Regional India",
+    template: "%s | PanVita Labs",
   },
   description:
-    "Panvita Labs is a product venture studio & custom engineering partner building SlatePulse School ERP, Samaaj Connect, EVdekho, DineFlow Menu OS, DocuChat Studio, and 7 upcoming Bharat products.",
-  applicationName: "Panvita Labs",
+    "PanVita Labs is a product venture studio & custom engineering partner building SlatePulse School ERP, Samaaj Connect, EVdekho, DineFlow Menu OS, DocuChat Studio, and 7 upcoming Bharat products.",
+  applicationName: "PanVita Labs",
   authors: [
-    { name: "Panvita Labs Studio", url: "https://panvitalabs.com" },
+    { name: "PanVita Labs Studio", url: "https://panvitalabs.com" },
   ],
   generator: "Next.js",
   keywords: [
-    "Panvita Labs",
+    "PanVita Labs",
     "Venture Studio India",
     "Regional India Tech",
     "Samaaj Connect",
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     "DocuChat Studio",
     "Custom SaaS Development India",
   ],
-  creator: "Panvita Labs Team",
-  publisher: "Panvita Labs",
+  creator: "PanVita Labs Team",
+  publisher: "PanVita Labs",
   formatDetection: {
     email: false,
     address: false,
@@ -63,17 +63,17 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Panvita Labs — Software Built for the Rhythm of Regional India",
+    title: "PanVita Labs — Software Built for the Rhythm of Regional India",
     description:
-      "Product venture studio & custom engineering partner: 5 shipped platforms (SlatePulse School ERP, Samaaj Connect, EVdekho, DineFlow, DocuChat), 7 pipeline products, and 6 delivery services.",
+      "Product venture studio & custom engineering partner: 5 shipped platforms (SlatePulse School ERP, Samaaj Connect, EVdekho, DineFlow, DocuChat), 7 pipeline products, and 7 delivery services including custom AI agents.",
     url: "https://panvitalabs.com",
-    siteName: "Panvita Labs",
+    siteName: "PanVita Labs",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Panvita Labs — Software for Regional India",
+        alt: "PanVita Labs — Software for Regional India",
       },
     ],
     locale: "en_IN",
@@ -81,10 +81,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Panvita Labs — Software Built for the Rhythm of Regional India",
+    title: "PanVita Labs — Software Built for the Rhythm of Regional India",
     description:
       "Venture studio building SlatePulse School ERP, Samaaj Connect, and City OS for Tier-2 and Tier-3 Indian cities.",
-    creator: "@PanvitaLabs",
+    creator: "@PanVitaLabs",
     images: ["/opengraph-image"],
   },
   robots: {

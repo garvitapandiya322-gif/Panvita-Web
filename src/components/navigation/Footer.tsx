@@ -3,6 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/contact";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 interface FooterProps {
   onOpenEnquiryModal?: () => void;
@@ -15,40 +17,45 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
     {
       title: "Shipped Products",
       links: [
-        { name: "SlatePulse School ERP", href: "#slatepulse-erp" },
-        { name: "Samaaj Connect", href: "#products" },
-        { name: "EVdekho", href: "#products" },
-        { name: "DineFlow Menu OS", href: "#products" },
-        { name: "DocuChat Studio", href: "#products" },
+        { name: "All 12 Products", href: "/products" },
+        { name: "SlatePulse School ERP", href: "/products/slatepulse-erp" },
+        { name: "Samaaj Connect", href: "/#products" },
+        { name: "EVdekho & DineFlow", href: "/#products" },
+        { name: "DocuChat Studio", href: "/#products" },
       ],
     },
     {
       title: "Pipeline (7 Ventures)",
       links: [
-        { name: "City OS & SkillBridge", href: "#pipeline" },
-        { name: "ClinicPulse / Dispensary OS", href: "#pipeline" },
-        { name: "KiranaLedger & MandiSetu", href: "#pipeline" },
-        { name: "FleetPulse & GramPassbook", href: "#pipeline" },
+        { name: "Full Pipeline & Pilots", href: "/pipeline" },
+        { name: "City OS & SkillBridge", href: "/pipeline#city-os" },
+        { name: "ClinicPulse / Dispensary OS", href: "/pipeline#clinicpulse" },
+        { name: "KiranaLedger & MandiSetu", href: "/pipeline#kirana-ledger" },
+        { name: "FleetPulse & GramPassbook", href: "/pipeline#fleetpulse" },
       ],
     },
     {
       title: "Services & Case Studies",
       links: [
-        { name: "Custom SaaS & ERPs", href: "#services" },
+        { name: "Custom Delivery Services", href: "/services" },
         { name: "All Case Studies", href: "/case-studies" },
         { name: "SlatePulse Case Study", href: "/case-studies/slatepulse-k12-school-erp" },
         { name: "Samaaj Connect Case Study", href: "/case-studies/samaaj-connect-community-platform" },
-        { name: "Founders' Note", href: "#founder-note" },
+        { name: "Founders' Note", href: "/#founder-note" },
       ],
     },
     {
       title: "Enquire & Connect",
       links: [
-        { name: "Start a Project", href: "#enquire", action: "modal" as const },
-        { name: "Enquiry & Scoping Form", href: "#enquire" },
+        { name: "Scope a Project / Demo", href: "/#enquire", action: "modal" as const },
+        {
+          name: "Chat on WhatsApp",
+          href: buildWhatsAppUrl("Hi PanVita Labs, I'd like to discuss your products or services."),
+          external: true,
+        },
+        { name: "Enquiry & Scoping Form", href: "/#enquire" },
         { name: "Twitter / X", href: "https://twitter.com", external: true },
         { name: "GitHub", href: "https://github.com", external: true },
-        { name: "LinkedIn", href: "https://linkedin.com", external: true },
       ],
     },
   ];
@@ -58,18 +65,13 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-[#EBEBEB]">
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#E03E52] text-white font-bold text-xs">
-                PV
-              </span>
-              <span className="font-bold text-lg tracking-tight text-[#222222]">
-                panvita<span className="font-medium text-[#6A6A6A]">labs</span>
-              </span>
+            <Link href="/" aria-label="PanVita Labs Home" className="inline-flex items-center">
+              <BrandLogo size="sm" />
             </Link>
 
             <p className="text-sm text-[#6A6A6A] max-w-sm leading-relaxed">
-              Product venture studio &amp; custom engineering partner building multi-tenant ERPs,
-              community platforms, AI workflows, and commerce tools across India.
+              Product studio &amp; custom engineering partner building ready-to-deploy ERPs,
+              community platforms, AI tools, and custom software across India.
             </p>
 
             <div className="flex items-center gap-2.5 pt-1">
@@ -77,7 +79,7 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Panvita Labs on Twitter"
+                aria-label="PanVita Labs on Twitter"
                 className="w-9 h-9 rounded-full border border-[#DDDDDD] bg-white flex items-center justify-center text-[#222222] hover:border-[#222222] transition-colors"
               >
                 <svg
@@ -97,7 +99,7 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Panvita Labs on GitHub"
+                aria-label="PanVita Labs on GitHub"
                 className="w-9 h-9 rounded-full border border-[#DDDDDD] bg-white flex items-center justify-center text-[#222222] hover:border-[#222222] transition-colors"
               >
                 <svg
@@ -118,7 +120,7 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Panvita Labs on LinkedIn"
+                aria-label="PanVita Labs on LinkedIn"
                 className="w-9 h-9 rounded-full border border-[#DDDDDD] bg-white flex items-center justify-center text-[#222222] hover:border-[#222222] transition-colors"
               >
                 <svg
@@ -147,7 +149,7 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
               <ul className="space-y-2.5 text-sm">
                 {col.links.map((link) => (
                   <li key={link.name}>
-                    {"action" in link && link.action === "modal" ? (
+                    {"action" in link && link.action === "modal" && onOpenEnquiryModal ? (
                       <button
                         type="button"
                         onClick={onOpenEnquiryModal}
@@ -166,12 +168,12 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     ) : (
-                      <a
+                      <Link
                         href={link.href}
                         className="text-[#6A6A6A] hover:text-[#222222] hover:underline transition-colors"
                       >
                         {link.name}
-                      </a>
+                      </Link>
                     )}
                   </li>
                 ))}
@@ -181,8 +183,8 @@ export function Footer({ onOpenEnquiryModal }: FooterProps) {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6A6A6A]">
-          <p>© {currentYear} Panvita Labs. All rights reserved.</p>
-          <p>12 Products &amp; Pipeline · Custom SaaS, AI &amp; Mobile Delivery</p>
+          <p>© {currentYear} PanVita Labs. All rights reserved.</p>
+          <p>30-Day Free School Pilot · 2-Week Custom Prototype Sprints</p>
         </div>
       </div>
     </footer>

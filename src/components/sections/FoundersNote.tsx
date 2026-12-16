@@ -32,13 +32,13 @@ export function FoundersNote() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-sm font-semibold text-[#E03E52]">Our Story</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#222222] mt-2">
-              Why we named it Panvita
+              Why we named it PanVita
             </h2>
           </div>
 
           <div className="rounded-3xl bg-[#F7F7F7] border border-[#EBEBEB] p-8 sm:p-12 md:p-14 text-center">
             <blockquote className="text-xl sm:text-2xl md:text-[28px] font-medium tracking-tight leading-relaxed text-[#222222] text-balance">
-              &ldquo;The name <span className="font-bold">Panvita</span> unites two simple roots:{" "}
+              &ldquo;The name <span className="font-bold">PanVita</span> unites two simple roots:{" "}
               <span className="font-bold text-[#E03E52]">Pan</span> (universal—spanning every town
               and district across India) and <span className="font-bold text-[#008A05]">Vita</span>{" "}
               (vitality—the living pulse of schools, families, and local commerce). Growing cities
@@ -47,7 +47,7 @@ export function FoundersNote() {
             </blockquote>
 
             <div className="mt-8 pt-6 border-t border-[#DDDDDD] flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-sm">
-              <span className="font-bold text-[#222222]">Panvita Labs Founding Collective</span>
+              <span className="font-bold text-[#222222]">PanVita Labs Founding Collective</span>
               <span className="hidden sm:inline text-[#DDDDDD]">•</span>
               <span className="text-[#6A6A6A]">Built in India, for Growing Businesses &amp; Institutions</span>
             </div>

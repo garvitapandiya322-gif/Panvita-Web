@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
+import { Navbar } from "@/components/navigation/Navbar";
+import { Footer } from "@/components/navigation/Footer";
 
 export const metadata: Metadata = {
   title: "Case Studies — Real Software Implementations Across India",
   description:
-    "Explore detailed case studies from Panvita Labs: K-12 School ERP with Tally integration, multi-generational community apps, EV comparison portals, QR restaurant menus, and AI document tools.",
+    "Explore detailed case studies from PanVita Labs: K-12 School ERP with Tally integration, multi-generational community apps, EV comparison portals, QR restaurant menus, and AI document tools.",
   alternates: {
     canonical: "/case-studies",
   },
   openGraph: {
-    title: "Case Studies | Panvita Labs",
+    title: "Case Studies | PanVita Labs",
     description:
-      "How Panvita Labs designs and delivers production ERPs, community platforms, marketplaces, and AI tools.",
+      "How PanVita Labs designs and delivers production ERPs, community platforms, marketplaces, and AI tools.",
     url: "https://panvitalabs.com/case-studies",
     type: "website",
   },
@@ -41,33 +43,15 @@ export default function CaseStudiesIndexPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#222222]">
+    <div className="min-h-screen bg-white text-[#222222] flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Top Navigation Strip */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EBEBEB]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#222222] hover:text-[#E03E52] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Panvita Labs</span>
-          </Link>
+      <Navbar />
 
-          <Link
-            href="/#enquire"
-            className="px-4 py-2 rounded-full bg-[#E03E52] hover:bg-[#C83246] text-white text-xs sm:text-sm font-semibold transition-colors"
-          >
-            Start a Project
-          </Link>
-        </div>
-      </header>
-
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-14">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pb-20 space-y-14">
         <div className="max-w-3xl space-y-4">
           <p className="text-sm font-semibold text-[#E03E52]">Case Studies &amp; Outcomes</p>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#222222]">
@@ -166,6 +150,8 @@ export default function CaseStudiesIndexPage() {
           </Link>
         </section>
       </main>
+
+      <Footer />
     </div>
   );
 }

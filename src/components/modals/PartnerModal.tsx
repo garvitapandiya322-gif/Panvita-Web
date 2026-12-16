@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { X, Send, CheckCircle2, Building, Mail, User } from "lucide-react";
+import { X, Send, CheckCircle2, Building, Mail, User, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { allProductNamesForSelect, type InquiryTrack } from "@/data/portfolio";
+import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact";
 
 interface PartnerModalProps {
   isOpen: boolean;
@@ -25,10 +26,13 @@ export function PartnerModal({
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     organization: "",
     message: defaultMessage,
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -42,7 +46,6 @@ export function PartnerModal({
     }
   }, [isOpen]);
 
-  // Fallback light-dismiss when native closedby="any" is unsupported
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -91,20 +94,56 @@ export function PartnerModal({
     };
   }, [onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMsg(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/enquire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          organization: formData.organization,
+          track,
+          interest,
+          notes: formData.message,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok: boolean;
+        referenceId?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || "Could not submit request. Please try WhatsApp below.");
+      } else {
+        setReferenceId(data.referenceId ?? "PV-CONFIRMED");
+      }
+    } catch {
+      setErrorMsg("Network error. Please use WhatsApp or Email below.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
-    setSubmitted(false);
-    setFormData({ name: "", email: "", organization: "", message: "" });
+    setReferenceId(null);
+    setErrorMsg(null);
+    setFormData({ name: "", email: "", phone: "", organization: "", message: "" });
     onClose();
   };
 
-  const mailtoSubject = encodeURIComponent(`[Panvita Labs] ${interest}`);
-  const mailtoBody = encodeURIComponent(
-    `Name: ${formData.name}\nEmail: ${formData.email}\nOrganization: ${formData.organization}\nTrack: ${track}\nFocus: ${interest}\n\nDetails:\n${formData.message}`
+  const whatsappText = `Hi PanVita Labs, I am ${formData.name || "reaching out"} (${
+    formData.organization || "Organization"
+  }) regarding ${interest}. ${formData.message}`.trim();
+
+  const mailtoHref = buildMailtoUrl(
+    `[PanVita Labs] ${interest}`,
+    `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nOrganization: ${formData.organization}\nTrack: ${track}\nFocus: ${interest}\n\nDetails:\n${formData.message}`
   );
 
   return (
@@ -123,22 +162,21 @@ export function PartnerModal({
         <X className="w-5 h-5" />
       </button>
 
-      {!submitted ? (
+      {!referenceId ? (
         <div>
           <p className="text-xs font-semibold text-[#E03E52] mb-1.5">
-            Product Demo &amp; Custom Build Enquiry
+            30-Day School Pilot &amp; Custom Build Enquiry
           </p>
 
           <h1 id="partner-modal-title" className="text-2xl font-bold text-[#222222] mb-2">
             Start a project or book a demo
           </h1>
           <p className="text-sm text-[#6A6A6A] mb-5 leading-relaxed">
-            Enquire about deploying one of our shipped platforms, piloting a pipeline venture, or
-            commissioning a custom build.
+            Book a 10-minute walkthrough, start a 30-day free school pilot, or scope a 2-week
+            custom prototype sprint.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Track Selector */}
             <div>
               <span className="block text-xs font-semibold text-[#222222] mb-2">
                 Enquiry type
@@ -146,9 +184,9 @@ export function PartnerModal({
               <div className="grid grid-cols-3 gap-2">
                 {(
                   [
-                    { id: "product", label: "Product Demo" },
-                    { id: "service", label: "Custom Service" },
-                    { id: "pipeline", label: "Pipeline Pilot" },
+                    { id: "product", label: "Product Pilot" },
+                    { id: "service", label: "Custom Sprint" },
+                    { id: "pipeline", label: "Pipeline Access" },
                   ] as const
                 ).map((t) => (
                   <button
@@ -169,7 +207,6 @@ export function PartnerModal({
               </div>
             </div>
 
-            {/* Product / Service Select */}
             <div>
               <label htmlFor="modal-interest" className="block text-xs font-semibold text-[#222222] mb-1">
                 Product or Service
@@ -188,7 +225,6 @@ export function PartnerModal({
               </select>
             </div>
 
-            {/* Name & Email */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="partner-name" className="block text-xs font-semibold text-[#222222] mb-1">
@@ -230,26 +266,41 @@ export function PartnerModal({
               </div>
             </div>
 
-            {/* Organization */}
-            <div>
-              <label htmlFor="partner-org" className="block text-xs font-semibold text-[#222222] mb-1">
-                School / Company / Organization
-              </label>
-              <div className="relative">
-                <Building className="w-4 h-4 text-[#6A6A6A] absolute left-3 top-3" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="partner-phone" className="block text-xs font-semibold text-[#222222] mb-1">
+                  WhatsApp / Phone
+                </label>
                 <input
-                  id="partner-org"
-                  autoComplete="organization"
-                  type="text"
-                  placeholder="E.g., St. Paul's Academy or Acme Ventures"
-                  value={formData.organization}
-                  onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#DDDDDD] bg-white text-sm text-[#222222] placeholder:text-[#717171] focus:outline-none focus:border-[#222222]"
+                  id="partner-phone"
+                  autoComplete="tel"
+                  type="tel"
+                  placeholder="+91 98XXXXXXXX"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#DDDDDD] bg-white text-sm text-[#222222] placeholder:text-[#717171] focus:outline-none focus:border-[#222222]"
                 />
+              </div>
+
+              <div>
+                <label htmlFor="partner-org" className="block text-xs font-semibold text-[#222222] mb-1">
+                  School / Company
+                </label>
+                <div className="relative">
+                  <Building className="w-4 h-4 text-[#6A6A6A] absolute left-3 top-3" />
+                  <input
+                    id="partner-org"
+                    autoComplete="organization"
+                    type="text"
+                    placeholder="Organization name"
+                    value={formData.organization}
+                    onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#DDDDDD] bg-white text-sm text-[#222222] placeholder:text-[#717171] focus:outline-none focus:border-[#222222]"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Message */}
             <div>
               <label htmlFor="partner-message" className="block text-xs font-semibold text-[#222222] mb-1">
                 Scope or Requirements
@@ -264,14 +315,32 @@ export function PartnerModal({
               />
             </div>
 
-            {/* Submit CTA */}
-            <button
-              type="submit"
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#E03E52] hover:bg-[#C83246] text-white text-sm font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E03E52]"
-            >
-              <Send className="w-4 h-4" />
-              <span>Submit Enquiry</span>
-            </button>
+            {errorMsg && (
+              <p role="alert" className="text-xs font-semibold text-[#E03E52]">
+                {errorMsg}
+              </p>
+            )}
+
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#E03E52] hover:bg-[#C83246] disabled:opacity-60 text-white text-sm font-semibold transition-colors shadow-sm"
+              >
+                <Send className="w-4 h-4" />
+                <span>{submitting ? "Submitting..." : "Submit Enquiry"}</span>
+              </button>
+
+              <a
+                href={buildWhatsAppUrl(whatsappText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#008A05] hover:bg-[#007304] text-white text-sm font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
           </form>
         </div>
       ) : (
@@ -280,6 +349,7 @@ export function PartnerModal({
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
+          <div className="text-xs font-mono text-[#6A6A6A]">Ref: {referenceId}</div>
           <h1 id="partner-modal-title" className="text-xl font-bold text-[#222222]">
             Enquiry received
           </h1>
@@ -288,21 +358,31 @@ export function PartnerModal({
             Your request for <strong className="text-[#222222]">{interest}</strong> is logged.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
             <a
-              href={`mailto:hello@panvitalabs.com?subject=${mailtoSubject}&body=${mailtoBody}`}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#E03E52] hover:bg-[#C83246] text-white text-xs font-semibold transition-colors"
+              href={buildWhatsAppUrl(whatsappText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#008A05] hover:bg-[#007304] text-white text-xs font-semibold transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>Chat on WhatsApp</span>
+            </a>
+
+            <a
+              href={mailtoHref}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#DDDDDD] bg-white hover:bg-[#F7F7F7] text-[#222222] text-xs font-semibold transition-colors"
             >
               <Mail className="w-3.5 h-3.5" />
-              <span>Send Copy via Email</span>
+              <span>Email Copy</span>
             </a>
 
             <button
               type="button"
               onClick={handleReset}
-              className="px-5 py-2.5 rounded-full text-xs font-semibold border border-[#DDDDDD] bg-white hover:bg-[#F7F7F7] text-[#222222] transition-colors"
+              className="px-4 py-2.5 rounded-full text-xs font-semibold border border-[#DDDDDD] bg-white hover:bg-[#F7F7F7] text-[#222222] transition-colors"
             >
-              Close window
+              Close
             </button>
           </div>
         </div>

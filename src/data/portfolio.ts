@@ -38,12 +38,20 @@ export interface FlagshipProduct {
 export interface PipelineProduct {
   id: string;
   name: string;
+  tagline: string;
   sector: string;
   category: ProductCategory;
   stage: ProductStage;
+  rolloutWindow: string;
   summary: string;
+  problemSolved: string;
   coreCapabilities: string[];
+  modulesIncluded: string[];
+  integrations: string[];
   targetBuyer: string;
+  idealPilotPartner: string;
+  pilotBenefits: string[];
+  previewImage?: string;
 }
 
 export interface DeliveryService {
@@ -58,32 +66,32 @@ export interface DeliveryService {
 
 export const heroCarouselSlides: CarouselSlide[] = [
   {
-    src: "/images/hero-classroom.jpg",
-    alt: "Teacher guiding students in a sunlit Indian K-12 classroom",
-    label: "Built for Real Schools & Businesses",
-    caption: "Practical software crafted for Indian classrooms, teams, and growing towns.",
-    badge: "Panvita Labs Studio",
+    src: "/images/docuchat-workspace.jpg",
+    alt: "DocuChat AI Workspace answering document questions cleanly side by side",
+    label: "Applied AI & Custom Agents · Quietly Integrated",
+    caption: "We weave AI workflows and custom agents into real software—without empty hype.",
+    badge: "AI & Custom Systems",
   },
   {
     src: "/images/slatepulse-dashboard.jpg",
     alt: "SlatePulse School ERP dashboard showing attendance and substitute teacher cover",
-    label: "SlatePulse School ERP · Ready to Deploy",
-    caption: "Attendance, 60-second substitute cover, fees, and parent updates in one system.",
-    badge: "Flagship K–12 ERP",
+    label: "SlatePulse School ERP · Multi-Tenant SaaS & Tally",
+    caption: "Role-isolated K-12 operating system with offline sync, UPI fees, and Tally export.",
+    badge: "Education SaaS",
   },
   {
-    src: "/images/slatepulse-parent.jpg",
-    alt: "Parent viewing school fee receipt and report card on smartphone without installing an app",
-    label: "Zero-Login Parent WhatsApp Experience",
-    caption: "Parents pay fees via UPI and check report cards with a single WhatsApp tap.",
-    badge: "No App Download",
+    src: "/images/samaaj-app.jpg",
+    alt: "Samaaj Connect community and family tree mobile application on smartphone",
+    label: "Samaaj Connect · Android Mobile & Community OS",
+    caption: "Interactive multi-generation family trees, business directories, and civic hubs.",
+    badge: "Mobile & Community",
   },
   {
     src: "/images/evdekho-compare.jpg",
     alt: "EVdekho electric vehicle comparison and range analysis interface on laptop",
-    label: "EVdekho · Vehicle Discovery & Comparison",
-    caption: "Side-by-side electric vehicle comparisons, real-world range tests & savings.",
-    badge: "Shipped Platform",
+    label: "EVdekho · High-Traffic Discovery & Calculators",
+    caption: "Side-by-side electric vehicle comparisons, range calculators, and buyer guides.",
+    badge: "Commerce & Mobility",
   },
   {
     src: "/images/dineflow-qr.jpg",
@@ -306,107 +314,227 @@ export const pipelineProducts: PipelineProduct[] = [
   {
     id: "city-os",
     name: "City OS",
+    tagline: "Zero-Friction Citizen Grievance Routing & Civic Discovery Portal",
     sector: "Civic Services & Local Discovery",
     category: "Community & Civic",
     stage: "Ready for Pilot",
+    rolloutWindow: "Pilot Ready · 2-Week Town Launch",
+    previewImage: "/images/cityos-town.jpg",
     summary:
-      "Lets town residents report street, water, or sanitation issues in plain language and automatically routes complaints to the right ward officer with SMS progress tracking.",
+      "Lets town residents report street, water, or sanitation issues in plain language and automatically routes complaints to the right ward officer with SMS and WhatsApp progress tracking.",
+    problemSolved:
+      "Replaces unanswered municipal helplines and informal WhatsApp forwards with accountable ward-level SLAs and photo proof of closure.",
     coreCapabilities: [
       "Works smoothly on entry-level budget phones",
       "Automatic ward routing & 24-hour resolution tracking",
       "Local town business & utility directory",
     ],
+    modulesIncluded: [
+      "Conversational citizen issue intake (Hindi & English)",
+      "Ward officer mobile dashboard with photo proof-of-fix",
+      "24-hour escalation alerts for unresolved complaints",
+      "Verified town emergency, utility & market directory",
+    ],
+    integrations: ["WhatsApp Updates", "SMS Alerts", "GPS / Pin-Code Routing", "Mobile Web PWA"],
     targetBuyer: "Municipal Councils & Smart Town Initiatives",
+    idealPilotPartner: "1–5 municipal wards, nagar palikas, or township associations ready to test citizen grievance closure.",
+    pilotBenefits: [
+      "Full ward-boundary setup & category mapping included",
+      "Co-branded town portal ready in under 14 days",
+      "No hardware or citizen app install required",
+    ],
   },
   {
     id: "clinicpulse",
     name: "ClinicPulse / Dispensary OS",
+    tagline: "OPD Token Queues, Lab Records & Monthly Budget Reporting",
     sector: "Healthcare & Clinic Operations",
     category: "Health & Finance",
     stage: "In Pipeline",
+    rolloutWindow: "Pilot Cohort Open · 3–4 Weeks Onboarding",
     summary:
       "Simplifies patient queues, lab referral records, staff duty rosters, and monthly government/budget reports for regional clinics and dispensaries.",
+    problemSolved:
+      "Eliminates handwritten outpatient registers, lost diagnostic slips, and end-of-month manual Excel compilation for doctors and clerks.",
     coreCapabilities: [
       "Fast OPD token queue & patient visit history",
       "One-click monthly Excel & budget compliance reports",
       "Staff attendance & shift scheduling",
     ],
+    modulesIncluded: [
+      "Live reception OPD token queue & patient screen display",
+      "Digital visit notes, prescription prints & lab referral logs",
+      "Dispensary stock & expiry alert ledger",
+      "One-click monthly Excel & financial summary exports",
+    ],
+    integrations: ["WhatsApp Prescription Links", "Excel Import/Export", "UPI Billing", "Thermal Slip Print"],
     targetBuyer: "Regional Clinics, Diagnostic Labs & Dispensaries",
+    idealPilotPartner: "Outpatient clinics, multi-doctor polyclinics, or diagnostic centers handling 40+ patient visits per day.",
+    pilotBenefits: [
+      "Custom prescription & report templates matched to your clinic",
+      "Legacy Excel patient register migration included",
+      "Founding partner pricing locked for 24 months",
+    ],
   },
   {
     id: "kirana-ledger",
     name: "KiranaLedger & WhatsApp POS",
+    tagline: "Voice Billing, Khata Recovery Links & CA-Ready Tally Accounting",
     sector: "Retail & Wholesale Billing",
     category: "Commerce & Mobility",
     stage: "In Pipeline",
+    rolloutWindow: "Pilot Cohort Open · 3–4 Weeks Launch",
     summary:
       "Voice-assisted daily billing, stock tracking, Tally-ready accounts, and polite WhatsApp UPI payment reminders for neighborhood stores and distributors.",
+    problemSolved:
+      "Stops forgotten credit (udhaar) balances, slow barcode setups, and messy end-of-month GST reconciliations for fast-moving local traders.",
     coreCapabilities: [
       "Quick Hindi/English voice or tap billing",
       "Automated WhatsApp payment links for pending credit",
       "Monthly GST & CA-ready Tally accounting exports",
     ],
+    modulesIncluded: [
+      "Rapid tap + Hindi/English voice item billing",
+      "Customer credit ledger with scheduled WhatsApp UPI nudges",
+      "Low-stock & fast-moving SKU margin tracker",
+      "Clean GST summary & Tally Prime XML accounting export",
+    ],
+    integrations: ["Voice Billing AI", "WhatsApp UPI Collect", "Tally Prime XML", "Offline Outbox"],
     targetBuyer: "Retailers, Wholesalers & Regional Distributors",
+    idealPilotPartner: "Wholesale distributors, hardware/electrical suppliers, or busy retail stores with recurring credit accounts.",
+    pilotBenefits: [
+      "Initial product catalog imported from your price list",
+      "Direct setup with your CA's Tally fee/sales ledgers",
+      "Complimentary 60-day pilot with weekly check-ins",
+    ],
   },
   {
     id: "mandisetu",
     name: "MandiSetu",
+    tagline: "Offline-First Mandi Lot Auctioning, Weighbridge Logs & Payout Slips",
     sector: "Agri-Trade & Procurement",
     category: "Commerce & Mobility",
     stage: "Pilot Seeking",
+    rolloutWindow: "Seeking Founding Mandi · 2–3 Weeks Setup",
     summary:
       "Replaces paper auction slips with digital lot entries, live mandi price tracking, weighbridge records, and instant WhatsApp payout summaries for farmers and traders.",
+    problemSolved:
+      "Removes disputed handwritten kachi parchi slips, weighbridge entry delays, and manual settlement errors during peak harvest arrivals.",
     coreCapabilities: [
       "Works offline at busy mandi yards & weighbridges",
       "Instant WhatsApp digital slips for farmers",
       "Clear commission-agent settlement ledgers",
     ],
+    modulesIncluded: [
+      "Offline-ready yard auction & lot weight capture",
+      "Automated commission, mandi tax & net payout calculation",
+      "Instant bilingual WhatsApp settlement receipts for farmers",
+      "Buyer receivable aging & daily procurement summary",
+    ],
+    integrations: ["Offline IndexedDB Sync", "WhatsApp Receipts", "Excel Rate Cards", "UPI Payout Tracking"],
     targetBuyer: "Agri-Mandis, FPOs & Commodity Buyers",
+    idealPilotPartner: "Farmer Producer Organizations (FPOs), commission agents (arhatiyas), or private grain/produce procurement yards.",
+    pilotBenefits: [
+      "Tailored to your exact commodity & commission rules",
+      "Runs on existing Android tablets/phones without new hardware",
+      "On-site/remote launch support during harvest cycle",
+    ],
   },
   {
     id: "fleetpulse",
     name: "FleetPulse Transit",
+    tagline: "No-Hardware QR Student Boarding, Parent Alerts & Route Cost Ledger",
     sector: "School Buses & Local Fleets",
     category: "Commerce & Mobility",
     stage: "In Pipeline",
+    rolloutWindow: "Pilot Ready with Android PWA · 2–3 Weeks",
     summary:
       "Uses the bus attendant's smartphone (no expensive GPS hardware needed) to scan student boarding, alert parents on WhatsApp, and track fuel & repair expenses.",
+    problemSolved:
+      "Eliminates ₹8,000/bus GPS hardware costs and nervous morning calls to the transport desk asking whether a bus has picked up or dropped off students.",
     coreCapabilities: [
       "Phone-based QR student pickup & drop verification",
       "Automatic WhatsApp arrival alerts to parents",
       "Route-wise diesel & maintenance expense tracking",
     ],
+    modulesIncluded: [
+      "One-tap bus attendant QR boarding & deboarding app",
+      "Automated morning pickup & afternoon drop WhatsApp alerts",
+      "Fuel fill-up, odometer & repair bill photo log per vehicle",
+      "Transport fee vs. route cost profitability dashboard",
+    ],
+    integrations: ["Offline QR Scan", "WhatsApp Parent Bridge", "SlatePulse Sync", "Receipt Photo Vault"],
     targetBuyer: "School Transport Fleets & Regional Bus Operators",
+    idealPilotPartner: "Schools or fleet contractors operating 3–40 buses wanting zero-hardware boarding verification.",
+    pilotBenefits: [
+      "Zero GPS tracker purchase or SIM recharge lock-in",
+      "Plug-and-play sync if already piloting SlatePulse ERP",
+      "Printable student bus-pass QR cards generated automatically",
+    ],
   },
   {
     id: "grampassbook",
     name: "GramPassbook",
+    tagline: "Transparent RWA & Trust Passbooks with Dual-Approval Payouts",
     sector: "Housing Societies & Trusts",
     category: "Health & Finance",
     stage: "Concept Stage",
+    rolloutWindow: "Design Partner Co-Build · 4–6 Weeks",
     summary:
       "Gives housing societies and community trusts transparent member passbooks, monthly UPI maintenance links, and dual-approval expense tracking.",
+    problemSolved:
+      "Ends suspicious spreadsheet accounting, awkward maintenance collection follow-ups, and committee disputes over contractor bills.",
     coreCapabilities: [
       "Members check dues & receipts via zero-login link",
       "Committee approval locks on vendor payouts",
       "Automatic bank statement matching",
     ],
+    modulesIncluded: [
+      "Zero-login WhatsApp member passbook & UPI maintenance pay",
+      "Treasurer + President maker-checker sign-off on payouts",
+      "Bank CSV auto-matching against flat/member numbers",
+      "Monthly income-expense PDF statement for AGM meetings",
+    ],
+    integrations: ["UPI Deep Links", "Bank CSV Matcher", "WhatsApp Magic Links", "Tally Export"],
     targetBuyer: "Housing Societies, RWAs & Community Trusts",
+    idealPilotPartner: "50–500 unit residential societies, charitable trusts, or temple/samaj committees seeking clean audit trails.",
+    pilotBenefits: [
+      "Shape workflows directly as a Founding Design Partner",
+      "Migration of opening member balances from Excel included",
+      "Subsidized co-build pricing for founding committee",
+    ],
   },
   {
     id: "skillbridge-local",
     name: "SkillBridge Local",
+    tagline: "Voice-Profile Blue-Collar & Regional Staff Hiring by Pin Code",
     sector: "Local Workforce Hiring",
     category: "Community & Civic",
     stage: "In Pipeline",
+    rolloutWindow: "Pilot Cohort Open · 4 Weeks Setup",
     summary:
       "Connects verified technicians, drivers, teachers, and retail staff with nearby businesses using simple voice profiles instead of complicated English resumes.",
+    problemSolved:
+      "Fixes high hiring drop-off where skilled local workers cannot build PDF resumes while nearby employers struggle to find verified talent within 10 km.",
     coreCapabilities: [
       "5-minute WhatsApp voice profile creation",
       "District & pin-code proximity matching",
       "Verified employer listings & direct call connect",
     ],
+    modulesIncluded: [
+      "Guided WhatsApp voice intake turned into structured skill cards",
+      "Distance & pin-code radius filtering for local employers",
+      "Phone/ID verification badges and past work references",
+      "One-click shortlist & direct interview call scheduling",
+    ],
+    integrations: ["Voice AI Transcription", "WhatsApp Intake", "Pin-Code Matching", "Verified Call Connect"],
     targetBuyer: "Regional Businesses, Schools & Staffing Teams",
+    idealPilotPartner: "Regional staffing agencies, factory/warehouse hubs, or multi-branch retailers hiring continuously across districts.",
+    pilotBenefits: [
+      "White-label option for district or trade associations",
+      "Custom trade categories & bilingual intake prompts",
+      "No per-click ad spend—built for direct hiring outcomes",
+    ],
   },
 ];
 
@@ -427,17 +555,31 @@ export const deliveryServices: DeliveryService[] = [
   },
   {
     id: "applied-ai-voice",
-    title: "Practical AI Assistants & Document Automation",
-    subtitle: "AI That Saves Real Staff Hours",
+    title: "Quiet AI Integration Into Existing Systems",
+    subtitle: "No Hype — AI That Runs Silently in Your Workflow",
     description:
-      "Turn voice notes, whiteboard photos, or long PDFs into structured updates, summaries, and printable reports—with reliable backups even when internet is slow.",
+      "We don't boast about AI for show. We quietly plug voice notes, document reading, and smart sorting straight into your existing ERP, WhatsApp, or Excel setup—so routine work happens automatically without you worrying about the tech.",
     deliverables: [
-      "Voice-to-report & photo-to-record workflows",
-      "Automated question papers, summaries & briefs",
-      "Clean, print-ready PDF & document exports",
+      "Voice-to-record & photo-to-entry inside your current tools",
+      "Automatic PDF, bill & form extraction into Excel or ERP",
+      "Reliable rule-based backups when internet or APIs slow down",
     ],
     proofProject: "Proven in LecturePulse AI & DocuChat Studio",
-    timeline: "3–5 weeks per workflow",
+    timeline: "3–5 weeks integration",
+  },
+  {
+    id: "custom-ai-agents",
+    title: "Custom AI Agents Built for Your Business",
+    subtitle: "Need Your Own Dedicated Agent? We Build It End-to-End",
+    description:
+      "When your team wants its own dedicated AI agent—for handling admissions enquiries on WhatsApp, answering policy/document questions, or automating daily operations checks—we engineer it with strict approval rules and full reliability.",
+    deliverables: [
+      "Custom WhatsApp, web, or internal team AI agents",
+      "Connected safely to your real documents, catalog & database",
+      "Human approval locks, activity logs & zero guesswork",
+    ],
+    proofProject: "Engineered with Google Gemini & Guardrails",
+    timeline: "3–6 weeks to live agent",
   },
   {
     id: "fintech-tally",

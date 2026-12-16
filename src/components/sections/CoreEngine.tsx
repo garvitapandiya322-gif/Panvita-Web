@@ -7,10 +7,10 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 const clientPromises = [
   {
     icon: Mic,
-    title: "Practical AI with reliable backups",
-    subtitle: "Built for everyday staff, not tech experts",
+    title: "Quiet AI integration—no empty hype",
+    subtitle: "Works in the background, plus custom agents on request",
     description:
-      "Voice notes, photos, and reports are turned into clean records automatically—and still work smoothly even when office internet drops.",
+      "We plug AI and agents quietly into your systems so daily voice notes, documents, and checks run smoothly without extra effort—and we build dedicated custom AI agents whenever you want one.",
     metric: "Works reliably anywhere",
   },
   {
@@ -74,7 +74,7 @@ export function CoreEngine() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <Reveal>
           <div className="max-w-2xl mb-10">
-            <p className="text-sm font-semibold text-[#E03E52]">Why Clients Trust Panvita Labs</p>
+            <p className="text-sm font-semibold text-[#E03E52]">Why Clients Trust PanVita Labs</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#222222] mt-1">
               Built for real-world reliability
             </h2>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { caseStudies, getCaseStudyBySlug } from "@/data/case-studies";
 import { ProductCarousel } from "@/components/ui/ProductCarousel";
+import { Navbar } from "@/components/navigation/Navbar";
+import { Footer } from "@/components/navigation/Footer";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `/case-studies/${cs.slug}`,
     },
     openGraph: {
-      title: `${cs.seoTitle} | Panvita Labs`,
+      title: `${cs.seoTitle} | PanVita Labs`,
       description: cs.seoDescription,
       url: `https://panvitalabs.com/case-studies/${cs.slug}`,
       type: "article",
@@ -65,12 +67,12 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     datePublished: cs.publishedDate,
     author: {
       "@type": "Organization",
-      name: "Panvita Labs",
+      name: "PanVita Labs",
       url: "https://panvitalabs.com",
     },
     publisher: {
       "@type": "Organization",
-      name: "Panvita Labs",
+      name: "PanVita Labs",
       logo: {
         "@type": "ImageObject",
         url: "https://panvitalabs.com/icon.svg",
@@ -126,7 +128,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
   }));
 
   return (
-    <div className="min-h-screen bg-white text-[#222222]">
+    <div className="min-h-screen bg-white text-[#222222] flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -140,26 +142,9 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EBEBEB]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link
-            href="/case-studies"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#222222] hover:text-[#E03E52] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>All Case Studies</span>
-          </Link>
+      <Navbar />
 
-          <Link
-            href="/#enquire"
-            className="px-4 py-2 rounded-full bg-[#E03E52] hover:bg-[#C83246] text-white text-xs sm:text-sm font-semibold transition-colors"
-          >
-            Book Demo / Enquire
-          </Link>
-        </div>
-      </header>
-
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-14">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-xs text-[#6A6A6A] flex items-center gap-2">
           <Link href="/" className="hover:text-[#222222]">
@@ -305,6 +290,8 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
           </div>
         </section>
       </main>
+
+      <Footer />
     </div>
   );
 }

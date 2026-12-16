@@ -30,6 +30,49 @@ body {
 
 body {
   overflow-x: clip;
+  accent-color: var(--brand-coral);
+}
+
+@supports not (accent-color: #e03e52) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: #dddddd;
+    border-radius: 9999px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 9999px;
+    background: var(--brand-coral);
+    cursor: pointer;
+    margin-top: -6px;
+  }
+
+  input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    background: #dddddd;
+    border-radius: 9999px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    height: 18px;
+    width: 18px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--brand-coral);
+    cursor: pointer;
+  }
 }
 
 ::selection {

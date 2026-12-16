@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Mail, Send } from "lucide-react";
+import { CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { allProductNamesForSelect, type InquiryTrack } from "@/data/portfolio";
+import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact";
 
 interface EnquirySectionProps {
   selectedInterest: string;
@@ -23,17 +24,52 @@ export function EnquirySection({
   const [phone, setPhone] = useState("");
   const [organization, setOrganization] = useState("");
   const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMsg(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/enquire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          organization,
+          track: selectedTrack,
+          interest: selectedInterest,
+          notes,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok: boolean;
+        referenceId?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || "Could not submit your enquiry. Please try WhatsApp or Email.");
+      } else {
+        setReferenceId(data.referenceId ?? "PV-CONFIRMED");
+      }
+    } catch {
+      setErrorMsg("Network error submitting enquiry. You can message us directly on WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const mailtoSubject = encodeURIComponent(
-    `[Panvita Labs Enquiry] ${selectedInterest || "Project / Product Inquiry"}`
-  );
-  const mailtoBody = encodeURIComponent(
+  const whatsappMessage = `Hi PanVita Labs, I am ${name || "reaching out"} (${
+    organization || "Organization"
+  }) regarding ${selectedInterest || "your products/services"}. ${notes ? `Details: ${notes}` : ""}`.trim();
+
+  const mailtoHref = buildMailtoUrl(
+    `[PanVita Labs Enquiry] ${selectedInterest || "Product / Service Inquiry"}`,
     `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nOrganization: ${organization}\nTrack: ${selectedTrack}\nFocus: ${selectedInterest}\n\nDetails:\n${notes}`
   );
 
@@ -48,52 +84,62 @@ export function EnquirySection({
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="text-sm font-semibold text-[#E03E52]">
-                Product Demos &amp; Custom Engineering
+                Custom Engineering &amp; Product Demos
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#222222] mt-1">
-                Enquire about a product or new service
+                Tell us what you want to build—or pick a ready product
               </h2>
               <p className="text-base text-[#6A6A6A] mt-3 leading-relaxed">
-                Whether you want to deploy SlatePulse School ERP at your institution, pilot a
-                pipeline venture, or hire Panvita Labs to build a custom platform, share your scope
-                here.
+                Commission a custom web app, mobile platform, or AI agent tailored to your
+                business, deploy any of our 5 shipped platforms, or partner early on a pipeline
+                product.
               </p>
             </div>
 
             <div className="rounded-2xl bg-white border border-[#EBEBEB] p-6 space-y-4">
-              <div className="text-sm font-bold text-[#222222]">What happens after you enquire</div>
+              <div className="text-sm font-bold text-[#222222]">Zero-risk ways to start</div>
               <ul className="space-y-3 text-sm text-[#6A6A6A]">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#008A05] shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[#222222]">Live Product Walkthrough:</strong> 10–20 min
-                    demo tailored to your roles, workflow, or accounting setup.
+                    <strong className="text-[#222222]">Custom Software &amp; AI Agents:</strong>{" "}
+                    Start with a focused 2-Week Prototype Sprint before committing to a full build.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#008A05] shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[#222222]">Technical Scoping for Custom Builds:</strong>{" "}
-                    Clear architecture proposal, timeline, and milestone pricing.
+                    <strong className="text-[#222222]">Ready-to-Use Products:</strong> Live
+                    walkthroughs for SlatePulse, Samaaj Connect, EVdekho, DineFlow, and DocuChat
+                    (plus 30-day school pilots).
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#008A05] shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[#222222]">Pilot &amp; Co-Build Access:</strong> Early
-                    deployment slots for our 7 upcoming Bharat products.
+                    <strong className="text-[#222222]">Instant WhatsApp Response:</strong> Prefer
+                    chatting directly? Reach our engineering team on WhatsApp anytime.
                   </span>
                 </li>
               </ul>
+
+              <a
+                href={buildWhatsAppUrl(whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#008A05] hover:bg-[#007304] text-white text-sm font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat Directly on WhatsApp</span>
+              </a>
             </div>
           </div>
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl bg-white border border-[#DDDDDD] shadow-airbnb-card p-6 sm:p-8">
-              {!submitted ? (
+              {!referenceId ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Track Selector */}
                   <div>
                     <span className="block text-xs font-bold uppercase tracking-wider text-[#222222] mb-2">
                       I am enquiring about
@@ -101,9 +147,9 @@ export function EnquirySection({
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {(
                         [
-                          { id: "product", label: "Existing Product Demo" },
-                          { id: "service", label: "New Custom Service" },
-                          { id: "pipeline", label: "Pipeline Pilot / Co-Build" },
+                          { id: "service", label: "Custom Build / AI Agent" },
+                          { id: "product", label: "Shipped Product Demo" },
+                          { id: "pipeline", label: "Pipeline Co-Build" },
                         ] as const
                       ).map((t) => (
                         <button
@@ -124,7 +170,6 @@ export function EnquirySection({
                     </div>
                   </div>
 
-                  {/* Product / Service Select */}
                   <div>
                     <label
                       htmlFor="enquiry-focus"
@@ -146,7 +191,6 @@ export function EnquirySection({
                     </select>
                   </div>
 
-                  {/* Contact Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
@@ -193,7 +237,7 @@ export function EnquirySection({
                         htmlFor="enquiry-phone"
                         className="block text-xs font-semibold text-[#222222] mb-1.5"
                       >
-                        Phone / WhatsApp (Optional)
+                        Phone / WhatsApp
                       </label>
                       <input
                         id="enquiry-phone"
@@ -230,30 +274,37 @@ export function EnquirySection({
                       htmlFor="enquiry-notes"
                       className="block text-xs font-semibold text-[#222222] mb-1.5"
                     >
-                      Project Scope or Requirements
+                      Project Scope or School Size
                     </label>
                     <textarea
                       id="enquiry-notes"
                       rows={3}
                       required
-                      placeholder="Tell us about your school size, target launch timeline, or custom software requirements..."
+                      placeholder="Share your student count, target launch date, or custom build goals..."
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       className="w-full p-3.5 rounded-xl border border-[#DDDDDD] bg-white text-sm text-[#222222] placeholder:text-[#717171] focus:outline-none focus:border-[#222222]"
                     />
                   </div>
 
+                  {errorMsg && (
+                    <p role="alert" className="text-xs font-semibold text-[#E03E52]">
+                      {errorMsg}
+                    </p>
+                  )}
+
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                     <button
                       type="submit"
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#E03E52] hover:bg-[#C83246] text-white text-sm font-semibold transition-colors shadow-sm"
+                      disabled={submitting}
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#E03E52] hover:bg-[#C83246] disabled:opacity-60 text-white text-sm font-semibold transition-colors shadow-sm"
                     >
                       <Send className="w-4 h-4" />
-                      <span>Submit Enquiry</span>
+                      <span>{submitting ? "Submitting..." : "Submit Enquiry"}</span>
                     </button>
 
                     <a
-                      href={`mailto:hello@panvitalabs.com?subject=${mailtoSubject}&body=${mailtoBody}`}
+                      href={mailtoHref}
                       className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl border border-[#DDDDDD] bg-white hover:bg-[#F7F7F7] text-[#222222] text-sm font-semibold transition-colors"
                     >
                       <Mail className="w-4 h-4" />
@@ -266,25 +317,27 @@ export function EnquirySection({
                   <div className="w-14 h-14 rounded-full bg-[#008A05]/10 text-[#008A05] flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#222222]">Enquiry logged</h3>
+                  <div className="text-xs font-mono text-[#6A6A6A]">Ref: {referenceId}</div>
+                  <h3 className="text-xl font-bold text-[#222222]">Enquiry received</h3>
                   <p className="text-sm text-[#6A6A6A] max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong className="text-[#222222]">{name}</strong>. We&apos;ve
-                    captured your inquiry for{" "}
-                    <strong className="text-[#222222]">{selectedInterest}</strong>. You can also
-                    send a direct copy to our inbox below.
+                    Thank you, <strong className="text-[#222222]">{name}</strong>. Your request
+                    for <strong className="text-[#222222]">{selectedInterest}</strong> has been
+                    recorded. Need a faster walkthrough? Message us on WhatsApp now.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <a
-                      href={`mailto:hello@panvitalabs.com?subject=${mailtoSubject}&body=${mailtoBody}`}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E03E52] hover:bg-[#C83246] text-white text-xs font-semibold transition-colors"
+                      href={buildWhatsAppUrl(whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#008A05] hover:bg-[#007304] text-white text-xs font-semibold transition-colors"
                     >
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>Open in Email App</span>
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Continue on WhatsApp</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => {
-                        setSubmitted(false);
+                        setReferenceId(null);
                         setNotes("");
                       }}
                       className="px-5 py-2.5 rounded-full border border-[#DDDDDD] bg-white hover:bg-[#F7F7F7] text-xs font-semibold text-[#222222] transition-colors"

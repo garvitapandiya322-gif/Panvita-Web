@@ -5,8 +5,8 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://panvitalabs.com/#organization",
-    name: "Panvita Labs",
-    alternateName: ["Panvita AI Studio", "Panvita"],
+    name: "PanVita Labs",
+    alternateName: ["Panvita Labs", "PanVita AI Studio", "PanVita"],
     url: "https://panvitalabs.com",
     logo: "https://panvitalabs.com/icon.svg",
     description:
@@ -32,9 +32,9 @@ export function JsonLd() {
     "@type": "WebSite",
     "@id": "https://panvitalabs.com/#website",
     url: "https://panvitalabs.com",
-    name: "Panvita Labs | Product Studio & Custom Software Delivery",
+    name: "PanVita Labs | Product Studio & Custom Software Delivery",
     description:
-      "Official portal of Panvita Labs - building SlatePulse School ERP, Samaaj Connect, EVdekho, DineFlow Menu OS, DocuChat Studio, and custom SaaS/AI systems.",
+      "Official portal of PanVita Labs - building SlatePulse School ERP, Samaaj Connect, EVdekho, DineFlow Menu OS, DocuChat Studio, and custom SaaS/AI systems.",
     publisher: {
       "@id": "https://panvitalabs.com/#organization",
     },
@@ -44,7 +44,7 @@ export function JsonLd() {
   const portfolioSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Panvita Labs Shipped Software Portfolio",
+    name: "PanVita Labs Shipped Software Portfolio",
     itemListElement: [
       {
         "@type": "ListItem",

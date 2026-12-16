@@ -64,7 +64,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "School principals spend every morning scrambling to arrange substitute teachers when staff are absent, while office clerks spend weeks re-typing messy registers. Meanwhile, accountants manually match bank statements and re-enter receipts into Tally, and parents ignore traditional school apps that require logins and passwords.",
     solution:
-      "Panvita Labs engineered SlatePulse School ERP around seven dedicated staff portals, offline-capable mobile roll call, 15-second voice-assisted lesson logs, a 60-second substitute assignment engine, approval-locked fee discounts, bulk bank statement matching, one-click Tally Prime exports, and zero-login WhatsApp parent links.",
+      "PanVita Labs engineered SlatePulse School ERP around seven dedicated staff portals, offline-capable mobile roll call, 15-second voice-assisted lesson logs, a 60-second substitute assignment engine, approval-locked fee discounts, bulk bank statement matching, one-click Tally Prime exports, and zero-login WhatsApp parent links.",
     outcomes: [
       {
         label: "Staff Onboarding",
@@ -145,7 +145,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Printed community books cannot be searched by city, profession, or emergency blood group, while public social networks expose sensitive family details to strangers and spam.",
     solution:
-      "Panvita Labs built a privacy-first community platform featuring an interactive multi-generation family tree, committee-moderated member onboarding, a searchable local business & classifieds directory, matrimony matching, and an Android mobile app.",
+      "PanVita Labs built a privacy-first community platform featuring an interactive multi-generation family tree, committee-moderated member onboarding, a searchable local business & classifieds directory, matrimony matching, and an Android mobile app.",
     outcomes: [
       {
         label: "Lineage Depth",
@@ -214,7 +214,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Generic auto portals bury electric vehicles under legacy petrol filters and offer little help estimating real daily range, charging costs, or city-specific incentives.",
     solution:
-      "Panvita Labs designed and shipped an SEO-focused vehicle discovery platform featuring structured vehicle comparison pages, interactive range and fuel-savings calculators, city-level buying pages, and an editorial review blog.",
+      "PanVita Labs designed and shipped an SEO-focused vehicle discovery platform featuring structured vehicle comparison pages, interactive range and fuel-savings calculators, city-level buying pages, and an editorial review blog.",
     outcomes: [
       {
         label: "Buyer Clarity",
@@ -240,7 +240,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     faqs: [
       {
-        question: "Can Panvita Labs build similar comparison portals for other industries?",
+        question: "Can PanVita Labs build similar comparison portals for other industries?",
         answer:
           "Yes. Our marketplace and comparison architecture adapts cleanly to solar equipment, real estate, electronics, financial products, and B2B catalogs.",
       },
@@ -283,7 +283,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Static QR PDFs are slow to zoom on phones and force staff to manually cross out unavailable dishes or apologize at the table after guests have already decided.",
     solution:
-      "Panvita Labs built a database-backed digital menu system where diners scan a table QR code to browse fast, photo-rich categories—while restaurant managers toggle dish availability and prices live from any phone or tablet.",
+      "PanVita Labs built a database-backed digital menu system where diners scan a table QR code to browse fast, photo-rich categories—while restaurant managers toggle dish availability and prices live from any phone or tablet.",
     outcomes: [
       {
         label: "Print Savings",
@@ -346,7 +346,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Standard AI chat windows are built for quick back-and-forth messages, not clean multi-section reports ready for boardrooms, students, or client printouts.",
     solution:
-      "Panvita Labs built a focused two-pane AI workspace that pairs guided document Q&A with a clean, safely formatted output view and a dedicated print-ready layout.",
+      "PanVita Labs built a focused two-pane AI workspace that pairs guided document Q&A with a clean, safely formatted output view and a dedicated print-ready layout.",
     outcomes: [
       {
         label: "Formatting Time",

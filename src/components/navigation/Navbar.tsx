@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 interface NavbarProps {
   onOpenEnquiryModal?: () => void;
@@ -12,6 +14,7 @@ interface NavbarProps {
 export function Navbar({ onOpenEnquiryModal }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,12 +25,20 @@ export function Navbar({ onOpenEnquiryModal }: NavbarProps) {
   }, []);
 
   const navLinks = [
-    { name: "Products (12)", href: "#products" },
-    { name: "Pipeline", href: "#pipeline" },
-    { name: "Services", href: "#services" },
-    { name: "Case Studies", href: "#case-studies" },
-    { name: "Our Story", href: "#founder-note" },
+    { name: "Products (12)", href: "/products", matchPrefix: "/products" },
+    { name: "Pipeline (7)", href: "/pipeline", matchPrefix: "/pipeline" },
+    { name: "SlatePulse", href: "/products/slatepulse-erp", exact: "/products/slatepulse-erp" },
+    { name: "Services", href: "/services", matchPrefix: "/services" },
+    { name: "Case Studies", href: "/case-studies", matchPrefix: "/case-studies" },
   ];
+
+  const isLinkActive = (link: (typeof navLinks)[number]) => {
+    if (link.exact) return pathname === link.exact;
+    if (link.matchPrefix === "/products") {
+      return pathname === "/products";
+    }
+    return link.matchPrefix ? pathname.startsWith(link.matchPrefix) : false;
+  };
 
   return (
     <header
@@ -40,50 +51,64 @@ export function Navbar({ onOpenEnquiryModal }: NavbarProps) {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
         aria-label="Main Navigation"
       >
-        {/* Brand Wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]"
+          aria-current={pathname === "/" ? "page" : undefined}
+          aria-label="PanVita Labs Home"
+          className="flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]"
         >
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#E03E52] text-white font-bold text-sm tracking-tight">
-            PV
-          </span>
-          <span className="font-bold text-lg tracking-tight text-[#222222]">
-            panvita<span className="font-medium text-[#6A6A6A]">labs</span>
-          </span>
+          <BrandLogo size="md" />
         </Link>
 
-        {/* Centered Airbnb-Inspired Pill Nav */}
+        {/* Centered Hub-and-Spoke Pill Nav */}
         <div className="hidden lg:flex items-center rounded-full border border-[#DDDDDD] bg-white shadow-airbnb-pill px-2 py-1.5">
-          {navLinks.map((link, idx) => (
-            <React.Fragment key={link.name}>
-              {idx > 0 && <span aria-hidden="true" className="h-4 w-px bg-[#EBEBEB]" />}
-              <a
-                href={link.href}
-                className="px-3.5 py-1.5 rounded-full text-sm font-medium text-[#222222] hover:bg-[#F7F7F7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]"
-              >
-                {link.name}
-              </a>
-            </React.Fragment>
-          ))}
+          {navLinks.map((link, idx) => {
+            const active = isLinkActive(link);
+            return (
+              <React.Fragment key={link.name}>
+                {idx > 0 && <span aria-hidden="true" className="h-4 w-px bg-[#EBEBEB]" />}
+                <Link
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative px-4 py-1.5 rounded-full text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]",
+                    active
+                      ? "bg-[#222222] text-white font-semibold"
+                      : "text-[#222222] font-medium hover:bg-[#F7F7F7]"
+                  )}
+                >
+                  {link.name}
+                </Link>
+              </React.Fragment>
+            );
+          })}
         </div>
 
         {/* Right Actions */}
         <div className="hidden md:flex items-center gap-2">
-          <a
-            href="#enquire"
+          <Link
+            href="/#enquire"
             className="px-4 py-2 rounded-full text-sm font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]"
           >
-            Contact
-          </a>
+            Enquire
+          </Link>
 
-          <button
-            type="button"
-            onClick={onOpenEnquiryModal}
-            className="px-5 py-2.5 rounded-full text-sm font-semibold bg-[#E03E52] hover:bg-[#C83246] text-white transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E03E52]"
-          >
-            Start a Project
-          </button>
+          {onOpenEnquiryModal ? (
+            <button
+              type="button"
+              onClick={onOpenEnquiryModal}
+              className="px-5 py-2.5 rounded-full text-sm font-semibold bg-[#E03E52] hover:bg-[#C83246] text-white transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E03E52]"
+            >
+              Start a Project
+            </button>
+          ) : (
+            <Link
+              href="/#enquire"
+              className="px-5 py-2.5 rounded-full text-sm font-semibold bg-[#E03E52] hover:bg-[#C83246] text-white transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E03E52]"
+            >
+              Start a Project
+            </Link>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -101,34 +126,66 @@ export function Navbar({ onOpenEnquiryModal }: NavbarProps) {
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-[#EBEBEB] px-4 py-5 space-y-1.5 shadow-airbnb-card">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block px-4 py-3 rounded-xl text-base font-medium text-[#222222] hover:bg-[#F7F7F7] transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            onClick={() => setIsMobileMenuOpen(false)}
+            className={cn(
+              "block px-4 py-3 rounded-xl text-base font-medium transition-colors",
+              pathname === "/"
+                ? "bg-[#F7F7F7] font-semibold text-[#222222]"
+                : "text-[#222222] hover:bg-[#F7F7F7]"
+            )}
+          >
+            Home
+          </Link>
+          {navLinks.map((link) => {
+            const active = isLinkActive(link);
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={cn(
+                  "block px-4 py-3 rounded-xl text-base font-medium transition-colors",
+                  active
+                    ? "bg-[#F7F7F7] font-semibold text-[#222222]"
+                    : "text-[#222222] hover:bg-[#F7F7F7]"
+                )}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
           <div className="pt-3 border-t border-[#EBEBEB] flex flex-col gap-2.5">
-            <a
-              href="#enquire"
+            <Link
+              href="/#enquire"
               onClick={() => setIsMobileMenuOpen(false)}
               className="w-full py-3 px-4 rounded-xl border border-[#DDDDDD] text-center text-sm font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors"
             >
-              Contact &amp; Scoping Form
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                onOpenEnquiryModal?.();
-              }}
-              className="w-full py-3 px-4 rounded-xl bg-[#E03E52] hover:bg-[#C83246] text-white text-sm font-semibold transition-colors"
-            >
-              Start a Project / Book Demo
-            </button>
+              Enquire &amp; Scoping Form
+            </Link>
+            {onOpenEnquiryModal ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenEnquiryModal();
+                }}
+                className="w-full py-3 px-4 rounded-xl bg-[#E03E52] hover:bg-[#C83246] text-white text-sm font-semibold transition-colors"
+              >
+                Start a Project
+              </button>
+            ) : (
+              <Link
+                href="/#enquire"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-3 px-4 rounded-xl bg-[#E03E52] hover:bg-[#C83246] text-white text-center text-sm font-semibold transition-colors"
+              >
+                Start a Project
+              </Link>
+            )}
           </div>
         </div>
       )}

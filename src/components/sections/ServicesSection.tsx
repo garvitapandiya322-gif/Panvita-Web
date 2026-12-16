@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   ArrowRight,
+  Bot,
   CheckCircle2,
   Cpu,
   Globe,
@@ -21,6 +23,7 @@ interface ServicesSectionProps {
 const serviceIcons: Record<string, React.ElementType> = {
   "multi-tenant-erp": Layers,
   "applied-ai-voice": Cpu,
+  "custom-ai-agents": Bot,
   "fintech-tally": Landmark,
   "offline-mobile": Smartphone,
   "whatsapp-portals": MessageSquare,
@@ -29,29 +32,65 @@ const serviceIcons: Record<string, React.ElementType> = {
 
 export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
   return (
-    <section id="services" className="scroll-mt-24 py-20 sm:py-24 bg-white border-t border-[#EBEBEB]">
+    <section id="services" className="scroll-mt-24 py-20 sm:py-24 bg-[#F7F7F7] border-t border-[#EBEBEB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#EBEBEB]">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#DDDDDD]">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#E03E52]">
-              Custom Software &amp; Product Delivery
+              We Can Build Anything You Need
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#222222] mt-1">
-              Services &amp; solutions we build for clients
+              Custom software, mobile apps &amp; AI systems built to order
             </h2>
             <p className="text-base text-[#6A6A6A] mt-2 leading-relaxed">
-              Need a custom portal, AI assistant, Tally-connected billing system, or mobile app?
-              Work directly with the team behind SlatePulse and Samaaj Connect.
+              Need an enterprise ERP, customer portal, quiet AI integration inside your workflows, a
+              dedicated AI agent, or a mobile app? Work directly with the engineering studio behind
+              our 12-product catalog.
             </p>
           </div>
 
-          <a
-            href="#enquire"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#222222] text-sm font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors self-start md:self-auto"
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#DDDDDD] text-sm font-semibold text-[#222222] hover:border-[#222222] transition-colors"
+            >
+              <span>Explore 2-Week Sprint</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="#enquire"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#222222] text-sm font-semibold text-[#222222] hover:bg-[#EBEBEB] transition-colors"
+            >
+              <span>Discuss a custom project</span>
+            </a>
+          </div>
+        </Reveal>
+
+        {/* Pragmatic AI & Custom Agents Stance Banner */}
+        <Reveal className="mt-8 rounded-2xl bg-white border border-[#EBEBEB] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-1.5 max-w-3xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E03E52]">
+              <Bot className="w-4 h-4" aria-hidden="true" />
+              <span>Our Approach to AI &amp; Custom Agents</span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold text-[#222222]">
+              No AI boasting—just quiet system integration, plus custom AI agents when you want one.
+            </h3>
+            <p className="text-sm text-[#6A6A6A] leading-relaxed">
+              We don&apos;t force buzzwords onto simple workflows. We weave AI and agents silently
+              into your existing software so daily work runs smoothly without you having to worry
+              about it. And if your team wants its own dedicated AI agent built from scratch, our
+              engineers are specialists in delivering it safely.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onEnquireService("Custom Service: Custom AI Agents Built for Your Business")}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#222222] hover:bg-[#333333] text-white text-xs sm:text-sm font-semibold transition-colors shrink-0"
           >
-            <span>Discuss a custom project</span>
+            <span>Enquire About AI Agents</span>
             <ArrowRight className="w-4 h-4" />
-          </a>
+          </button>
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

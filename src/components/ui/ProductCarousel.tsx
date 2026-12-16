@@ -36,9 +36,15 @@ export function ProductCarousel({
 }: ProductCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
+  const onSlideChangeRef = useRef(onSlideChange);
   const [settledIndex, setSettledIndex] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    onSlideChangeRef.current = onSlideChange;
+  }, [onSlideChange]);
 
   const scrollToSlide = useCallback(
     (index: number) => {
@@ -47,11 +53,12 @@ export function ProductCarousel({
       const wrapped = ((index % slides.length) + slides.length) % slides.length;
       const targetLeft = wrapped * track.clientWidth;
       track.scrollTo({ left: targetLeft });
+      activeIndexRef.current = wrapped;
       setActiveIndex(wrapped);
       setSettledIndex(wrapped);
-      onSlideChange?.(wrapped);
+      onSlideChangeRef.current?.(wrapped);
     },
-    [slides.length, onSlideChange]
+    [slides.length]
   );
 
   // Sync active slide when user swipes/scrolls natively
@@ -68,12 +75,11 @@ export function ProductCarousel({
         if (!track.clientWidth) return;
         const idx = Math.round(track.scrollLeft / track.clientWidth);
         const clamped = Math.max(0, Math.min(slides.length - 1, idx));
-        setActiveIndex((prev) => {
-          if (prev !== clamped) {
-            onSlideChange?.(clamped);
-          }
-          return clamped;
-        });
+        if (activeIndexRef.current !== clamped) {
+          activeIndexRef.current = clamped;
+          setActiveIndex(clamped);
+          onSlideChangeRef.current?.(clamped);
+        }
       });
 
       clearTimeout(settleTimer);
@@ -91,7 +97,7 @@ export function ProductCarousel({
       clearTimeout(settleTimer);
       track.removeEventListener("scroll", handleScroll);
     };
-  }, [slides.length, onSlideChange]);
+  }, [slides.length]);
 
   // Optional auto-play with explicit pause control (respects reduced motion)
   useEffect(() => {

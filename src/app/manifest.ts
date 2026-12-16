@@ -2,8 +2,8 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Panvita Labs - AI Venture Studio",
-    short_name: "Panvita Labs",
+    name: "PanVita Labs - AI Venture Studio",
+    short_name: "PanVita Labs",
     description: "Architecting the Digital OS for Regional India",
     start_url: "/",
     display: "standalone",
