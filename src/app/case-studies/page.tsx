@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
+import { showcaseBlurMap } from "@/data/showcase-blur";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
 
@@ -72,25 +73,25 @@ export default function CaseStudiesIndexPage() {
               <div>
                 <Link
                   href={`/case-studies/${cs.slug}`}
-                  className="block relative aspect-[16/10] bg-[#F7F7F7] overflow-hidden"
+                  className="block relative aspect-[16/9] bg-[#F7F7F7] overflow-hidden"
                 >
                   <Image
                     src={cs.heroImage}
                     alt={cs.heroImageAlt}
                     fill
                     priority={idx < 2}
+                    decoding={idx < 2 ? "sync" : "async"}
+                    placeholder={showcaseBlurMap[cs.heroImage] ? "blur" : "empty"}
+                    blurDataURL={showcaseBlurMap[cs.heroImage]}
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-[#222222] shadow-sm">
-                    {cs.industry}
-                  </span>
                 </Link>
 
                 <div className="p-6 space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#6A6A6A]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6A6A6A]">
                     <span className="font-semibold text-[#008A05]">{cs.headlineMetric}</span>
-                    <span>{cs.readTime}</span>
+                    <span>{cs.industry} · {cs.readTime}</span>
                   </div>
 
                   <h2 className="text-xl font-bold text-[#222222] leading-snug">

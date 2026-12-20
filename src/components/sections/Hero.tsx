@@ -15,7 +15,7 @@ interface HeroProps {
 }
 
 const slideToProductId: FlagshipProduct["id"][] = [
-  "docuchat",
+  "slatepulse-erp",
   "slatepulse-erp",
   "samaaj-connect",
   "evdekho",
@@ -102,7 +102,7 @@ export function Hero({ onSelectProduct, onStartProject }: HeroProps) {
               <ProductCarousel
                 ariaLabel="Featured PanVita Labs software showcase"
                 slides={heroCarouselSlides}
-                aspectClass="aspect-[16/10]"
+                aspectClass="aspect-[16/9]"
                 priorityFirst
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 autoPlayMs={5500}

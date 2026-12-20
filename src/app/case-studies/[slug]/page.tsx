@@ -180,6 +180,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
           ariaLabel={`${cs.productName} visual showcase`}
           slides={carouselSlides}
           aspectClass="aspect-[16/9]"
+          showCaptionBarBelow
           priorityFirst
           sizes="(max-width: 1024px) 100vw, 960px"
         />

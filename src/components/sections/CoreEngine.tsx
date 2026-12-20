@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { CheckCircle2, GitBranch, Mic, Network } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
+import { showcaseBlurMap } from "@/data/showcase-blur";
 
 const clientPromises = [
   {
@@ -82,6 +84,23 @@ export function CoreEngine() {
               Whether you choose a ready-made platform or commission a custom build, every product
               follows three practical commitments.
             </p>
+          </div>
+
+          {/* Umbrella Architecture Spotlight Visual */}
+          <div className="mb-10 rounded-3xl overflow-hidden border border-[#EBEBEB] bg-white shadow-airbnb-soft">
+            <div className="relative aspect-[16/9] w-full">
+              <Image
+                src="/images/showcase/panvita-umbrella-spotlight.webp"
+                alt="PanVita Solutions full-stack architecture connecting custom client delivery with 12 shipped and pipeline products"
+                fill
+                loading="lazy"
+                decoding="async"
+                placeholder={showcaseBlurMap["/images/showcase/panvita-umbrella-spotlight.webp"] ? "blur" : "empty"}
+                blurDataURL={showcaseBlurMap["/images/showcase/panvita-umbrella-spotlight.webp"]}
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                className="object-cover"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

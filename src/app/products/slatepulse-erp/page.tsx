@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description:
       "Zero hardware. Zero curriculum lock-in. Zero parent app installs. Start a 30-day free school pilot with 1-day Excel onboarding.",
     url: "https://panvitalabs.com/products/slatepulse-erp",
-    images: [{ url: "/images/slatepulse-dashboard.jpg", alt: "SlatePulse School ERP Dashboard" }],
+    images: [{ url: "/images/showcase/slatepulse/01-cover.webp", alt: "SlatePulse School ERP Dashboard" }],
   },
 };
 
@@ -119,7 +119,8 @@ export default function SlatePulseProductPage() {
                 <ProductCarousel
                   ariaLabel="SlatePulse School ERP screenshots"
                   slides={slatepulse.slides}
-                  aspectClass="aspect-[16/10]"
+                  aspectClass="aspect-[16/9]"
+                  showCaptionBarBelow
                   priorityFirst
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />

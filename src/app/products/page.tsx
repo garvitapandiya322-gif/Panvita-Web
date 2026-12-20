@@ -69,7 +69,7 @@ export default function ProductsDirectoryPage() {
                     <ProductCarousel
                       ariaLabel={`${product.name} preview`}
                       slides={product.slides}
-                      aspectClass="aspect-[16/10]"
+                      aspectClass="aspect-[16/9]"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
 

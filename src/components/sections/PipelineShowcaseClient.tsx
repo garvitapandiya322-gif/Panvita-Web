@@ -20,6 +20,7 @@ import {
   type ProductCategory,
   type ProductStage,
 } from "@/data/portfolio";
+import { showcaseBlurMap } from "@/data/showcase-blur";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
 import { PartnerModal } from "@/components/modals/PartnerModal";
@@ -341,6 +342,10 @@ export function PipelineShowcaseClient() {
                                 src={item.previewImage}
                                 alt={`${item.name} showcase preview`}
                                 fill
+                                loading="lazy"
+                                decoding="async"
+                                placeholder={showcaseBlurMap[item.previewImage] ? "blur" : "empty"}
+                                blurDataURL={showcaseBlurMap[item.previewImage]}
                                 sizes="(max-width: 1024px) 100vw, 55vw"
                                 className="object-cover"
                               />

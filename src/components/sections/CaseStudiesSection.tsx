@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
+import { showcaseBlurMap } from "@/data/showcase-blur";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 
 export function CaseStudiesSection() {
@@ -42,25 +43,25 @@ export function CaseStudiesSection() {
                 <div>
                   <Link
                     href={`/case-studies/${cs.slug}`}
-                    className="block relative aspect-[16/10] bg-[#F7F7F7] overflow-hidden"
+                    className="block relative aspect-[16/9] bg-[#F7F7F7] overflow-hidden"
                   >
                     <Image
                       src={cs.heroImage}
                       alt={cs.heroImageAlt}
                       fill
                       loading="lazy"
+                      decoding="async"
+                      placeholder={showcaseBlurMap[cs.heroImage] ? "blur" : "empty"}
+                      blurDataURL={showcaseBlurMap[cs.heroImage]}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                    <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#222222] shadow-sm">
-                      {cs.industry}
-                    </span>
                   </Link>
 
                   <div className="p-5 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-semibold text-[#008A05]">{cs.headlineMetric}</span>
-                      <span className="text-[#6A6A6A]">{cs.readTime}</span>
+                      <span className="text-[#6A6A6A]">{cs.industry}</span>
                     </div>
 
                     <h3 className="text-base font-bold text-[#222222] leading-snug">

@@ -107,7 +107,7 @@ export function PortfolioGrid({
                       <ProductCarousel
                         ariaLabel={`${product.name} screenshots`}
                         slides={product.slides}
-                        aspectClass="aspect-[16/10]"
+                        aspectClass="aspect-[16/9]"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
                     </div>
@@ -240,6 +240,7 @@ export function PortfolioGrid({
                   ariaLabel={`${deepDiveProduct.name} gallery`}
                   slides={deepDiveProduct.slides}
                   aspectClass="aspect-[16/9]"
+                  showCaptionBarBelow
                   sizes="(max-width: 1024px) 100vw, 60vw"
                 />
 
