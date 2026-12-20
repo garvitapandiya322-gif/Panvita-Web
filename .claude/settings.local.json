@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(npm install:*)",
+      "Bash(git:*)",
+      "Bash(test:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node:*)",
+      "WebFetch(domain:)",
+      "Bash(powershell.exe:*)",
+      "Bash(cmd.exe:*)",
+      "Bash(npx shadcn@latest:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
